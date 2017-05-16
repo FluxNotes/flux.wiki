@@ -1,5 +1,3 @@
-# Flux Capture Prototype
-
 ## Features
 This prototype lays out the main sections for the prototype. There is a load button that inserts hardcoded text into the
 text field. Users can enter text into the text field which has a vertical scroll bar when the amount of text exceeds the
