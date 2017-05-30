@@ -1,3 +1,3 @@
 - [[Home]]
 - [[Flux Capture Prototype]]
-- [[Interaction Between Components]]
+- [[Interaction Between REACT.js Components in Flux]]
