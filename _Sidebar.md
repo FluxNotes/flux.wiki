@@ -1,3 +1,4 @@
 - [[Home]]
 - [[Flux Capture Prototype]]
 - [[Interaction Between REACT.js Components in Flux]]
+- [[Flux Notes Shorthand Context Problem]]
