@@ -1,5 +1,5 @@
 - [[Home]]
-- [[Flux Capture Prototype]]
+- [[Flux Capture Prototype (Flux Notes)]]
 - [[Interaction Between REACT.js Components in Flux]]
 - [[Flux Notes Shorthand Context Problem]]
 - [[Developer Definition of Done]]
