@@ -15,3 +15,4 @@ This prototype lays out the main sections for the prototype. The left section di
 * React.js (https://facebook.github.io/react/)
 * Material UI (http://www.material-ui.com/#/)
 * React-FlexBox-Grid (https://roylee0704.github.io/react-flexbox-grid/)
+* Slate.js (https://github.com/ianstormtaylor/slate) 
