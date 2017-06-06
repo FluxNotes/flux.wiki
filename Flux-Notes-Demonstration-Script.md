@@ -27,3 +27,34 @@ User reviews existing clinical notes by going to notes from summary items where 
 
 # Scenario 2d
 User searches for diagnostic date in existing clinical notes. Once found, user turns it into structured data appearing in summary.
+
+# Demo Clinical Note 1
+REASON FOR VISIT
+Surgical oncology consultation
+
+HISTORY OF PRESENT ILLNESS
+.NAME is a .AGE .GENDER whose detailed oncologic history is as follows:
+* Presentation: ***
+* Imaging: CT of the *** on *** demonstrated ***. I have reviewed the available imaging and report(s).
+* ***Our pathologists at Brigham and Women's Hospital have reviewed the pathology and concur with the diagnosis.
+* ***Our pathologists at Brigham and Women's Hospital have not yet reviewed the pathology slides.
+* Subsequent evaluation: ***
+* Subsequent treatment: ***
+
+PAST MEDICAL HISTORY
+.PASTMEDICALHISTORY
+
+PAST SURGICAL HISTORY
+.PASTSURGICALHISTORY
+
+MEDICATIONS
+.MEDICATIONS
+
+ALLERGIES
+.ALLERGIES
+
+FAMILY HISTORY
+.FAMILYHISTORY
+
+SOCIAL HISTORY
+.SOCIALHISTORY
