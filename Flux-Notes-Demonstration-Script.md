@@ -1,19 +1,29 @@
-Scenario 1a
-
+# Scenario 1a
 User enters clinical note by typing only including ".staging T2N0M0" with text before it and after it. The clinical notes should include .NAME, .AGE, and .GENDER. Actual note to type TBD.
 
-Scenario 1b
-
+# Scenario 1b
 User enters clinical note by dictating using Dragon Naturally Speaking including ".staging T2N0M0". Also dictate .NAME, .AGE, and .GENDER.
 
-Scenario 2
-
+# Scenario 1c
 User enters clinical note by typing ".staging " and then using form-entry on right to choose T N and M values (2,0,0)
 
-Scenario 3a
+# Scenario 1d
+User enters clinical note by typing ".stage " and then using right panel to choose TNM values and determining the stage (e.g., IIA) which gets put in clinical note.
 
+# Scenario 1e
+User enters clinical note by inserting a template and filling in fields
+
+# Scenario 1f
+User enters clinical note and inserts existing summary items from summary into clinical note.
+
+# Scenario 2a
 User reviews current patient pre-encounter using summary and corresponding clinical notes (ability to open clinical note containing a value from summary?)
 
-Scenario 3b
-
+# Scenario 2b
 User reviews existing clinical notes, summary (including timeline) on a tablet while talking to patient
+
+# Scenario 2c
+User reviews existing clinical notes by going to notes from summary items where values were provided
+
+# Scenario 2d
+User searches for diagnostic date in existing clinical notes. Once found, user turns it into structured data appearing in summary.
