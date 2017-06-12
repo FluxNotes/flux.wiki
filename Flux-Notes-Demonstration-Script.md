@@ -36,8 +36,8 @@ HISTORY OF PRESENT ILLNESS
 .NAME is a .AGE .GENDER whose detailed oncologic history is as follows:
 * Presentation: ***
 * Imaging: CT of the *** on *** demonstrated ***. I have reviewed the available imaging and report(s).
-* ***Our pathologists at Brigham and Women's Hospital have reviewed the pathology and concur with the diagnosis.
-* ***Our pathologists at Brigham and Women's Hospital have not yet reviewed the pathology slides.
+* ***Our pathologists have reviewed the pathology and concur with the diagnosis.
+* ***Our pathologists have not yet reviewed the pathology slides.
 * Subsequent evaluation: ***
 * Subsequent treatment: ***
 
