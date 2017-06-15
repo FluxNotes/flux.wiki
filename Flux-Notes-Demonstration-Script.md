@@ -1,6 +1,12 @@
 # Scenario 1a
 User enters clinical note by typing only including ".staging T2N0M0" with text before it and after it. The clinical notes should include .NAME, .AGE, and .GENDER. Actual note to type TBD.
 
+Pre-demo:
+1. Clear clinical notes editor panel
+Demo:
+1. Type "Reviewed pathology report for .NAME who is a .AGE .GENDER with Lobular carcinoma of the breast as diagnosed on <click on summary item insert button>"
+2. Type "Assessed clinical .staging T2N0M0"
+
 # Scenario 1b
 User enters clinical note by dictating using Dragon Naturally Speaking including ".staging T2N0M0". Also dictate .NAME, .AGE, and .GENDER.
 
