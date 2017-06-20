@@ -6,7 +6,7 @@ User enters clinical note by typing only including ".staging T2N0M0" with text b
 ### Demo:
 1. Enter heading "Assessment of Pathology Report" and make it bold.
 2. Type "Reviewed pathology report for .NAME who is a .AGE .GENDER with Lobular carcinoma of the breast as diagnosed on _click on diagnosis date summary item insert button_"
-3. Type "Assessed clinical .staging T2N0M0"
+3. Type "Current .staging T2N0M0"
 
 # Scenario 1b
 User enters clinical note by dictating using Dragon Naturally Speaking including ".staging T2N0M0". Also dictate .NAME, .AGE, and .GENDER.
