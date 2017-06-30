@@ -13,6 +13,7 @@ This prototype lays out the main sections for the prototype. The left section di
 ## Technology Used
 
 * React.js (https://facebook.github.io/react/)
+* React-Router v4 (https://reacttraining.com/react-router/web/guides/philosophy)
 * Material UI (http://www.material-ui.com/#/)
 * React-FlexBox-Grid (https://roylee0704.github.io/react-flexbox-grid/)
 * Slate.js (https://github.com/ianstormtaylor/slate) 
