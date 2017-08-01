@@ -17,5 +17,5 @@ In addition, a no-patient version of the above concept has been created for situ
 * React.js (https://facebook.github.io/react/)
 * Material UI (http://www.material-ui.com/#/)
 * React-FlexBox-Grid (https://roylee0704.github.io/react-flexbox-grid/)
-* Slate.js (https://github.com/ianstormtaylor/slate)
+* Slate.js (https://github.com/ianstormtaylor/slate), version 0.20.1
 * React-Router v4 (https://reacttraining.com/react-router/web/guides/philosophy)
