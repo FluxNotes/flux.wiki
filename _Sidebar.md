@@ -4,3 +4,4 @@
 - [[Flux Notes Shorthand Context Problem]]
 - [[Developer Definition of Done]]
 - [[Flux Notes Demonstration Script]]
+- [[Flux Notes Lite Deployment Plan]]
