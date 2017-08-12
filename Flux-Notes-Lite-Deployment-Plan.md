@@ -3,6 +3,7 @@ Describe how and when Flux Notes Lite should be used within the ICare data study
 
 # Deployment Target
 shr.mitre.org identified as fluxnotes.org
+
 shr.mitre.org is already on MITRE DMZ and we already have approval to add Flux Notes to it
 
 # Monitoring/availability
