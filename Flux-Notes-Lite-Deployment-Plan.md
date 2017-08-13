@@ -1,5 +1,8 @@
+# Identify Target Hospitals / Clinicians
+Identify which hospitals and which clinicians at each of those hospitals will be using Flux Notes Lite. Based on that information, the target environment can be defined to generate additional deployment requirements. For example, the target browsers that need to be supported can be enumerated for thorough testing including consistent regression testing prior to each update.
+
 # ICare Data Usage
-Describe how and when Flux Notes Lite should be used within the ICare data study.  Basically, whenever a clinician has a patient that meeting the eligibility criteria for the Patina study, they should provide progression and toxicity values for that patient based on their interaction with them. To do that, they must use the #progression and #toxicity expressions which Flux Notes Lite can help them create. Clinicians are encourages to always use Flux Notes Lite to create the # expressions for progression and toxicity to minimize errors and maximize gathered data.
+Describe how and when Flux Notes Lite should be used within the ICare data study.  Basically, whenever a clinician has a patient that meeting the eligibility criteria for the Patina study, they should provide progression and toxicity values for that patient based on their interaction with them. To do that, they must use the #progression and #toxicity expressions which Flux Notes Lite can help them create. Clinicians are encouraged to always use Flux Notes Lite to create the # expressions for progression and toxicity to minimize errors and maximize gathered data.
 
 # Deployment Target
 shr.mitre.org identified as fluxnotes.org
