@@ -11,9 +11,9 @@ On same line except when line continuation and then brace on line by itself outd
 # Variables
 Use let for variables that will be changing and const for variables that won't.
 # Strings
-Open Question: We need to decide on a singlequote-vs-doublequote-vs-backquote converion.
+**Open Question:** We need to decide on a singlequote-vs-doublequote-vs-backquote converion.
 # Template Literals vs. String Expression
-Open Question: We need to decide on which of these two we prefer in our ES6 code.
+**Open Question:** We need to decide on which of these two we prefer in our ES6 code.
 # Function syntaxes:
 Function names are camel case with lower case starting letter
 If a function is intended only for use within the class, start it with an underscore then lower case letter
