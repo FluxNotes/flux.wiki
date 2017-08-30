@@ -1,0 +1,1 @@
+A helpful reference for the various types of breast cancer and how to represent them is the [CDISC Therapeutic Data Standards User Guide for Breast Cancer](https://www.cdisc.org/standards/therapeutic-areas/breast-cancer/breast-cancer-therapeutic-area-user-guide-v10). Table 3.3.6 on pages 18-20 lists the common types of breast cancer and offers a description of each.
