@@ -8,6 +8,8 @@ On same line except when line continuation and then brace on line by itself outd
             var1 &&
             var2 )
    { 
+# Variables
+Use let for variables that will be changing and const for variables that won't.
 # Function syntaxes:
 Function names are camel case with lower case starting letter
 If a function is intended only for use within the class, start it with an underscore then lower case letter
@@ -26,3 +28,5 @@ Inline styling is typically required by Material UI components
 CSS class names and HTML element ids should use all lowercase with dashes
 ES6 Class names camel case starting with cap letter
 JIRA: Create linter that can be run manually on selected code files
+#Questions?
+Should we be using single quotes vs. double quotes for strings?
