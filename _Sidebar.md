@@ -6,5 +6,6 @@
 - [[Flux Notes Lite Deployment Plan]]
 - [[Flux Notes Shorthand Context Problem]]
 - [[Flux Style Guide]]
+- [[How To Create New Shortcuts]]
 - [[Interaction Between REACT.js Components in Flux]]
 - [[(out of date)Flux Notes Demo Scenarios]]
