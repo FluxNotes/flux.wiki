@@ -8,5 +8,5 @@ When completing an assigned JIRA task or sub-task involving coding, the followin
 5a. cheat sheets should be updated if a structured phrase is changed
 6. Feature branch pushed to github and pull request issued and reviewers recommended or assigned. Send e-mail to oncology list
 7. Git pull request reviewed, all issues identified have been addressed, and pull request merged (after rebasing if master has changed) by a reviewer
-8. Additional technical components/libraries pulled in are documented on wiki
+8. Additional technical components/libraries pulled in are documented on wiki (https://github.com/standardhealth/flux/wiki/Flux-Capture-Prototype-%28Flux-Notes%29 under Technologies Used)
 9. Note parsing updated if structured phrases change. Note parsing should always be tested if shortcut classes changed at all
