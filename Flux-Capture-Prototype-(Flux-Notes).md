@@ -12,7 +12,7 @@ In addition, a no-patient version of the above concept has been created for situ
 * Enter 'yarn start' to launch the development web server and open a browser to view the application
 * To view patient mode, append patient to the end of the default url (result url would be http://localhost:3000/#/patient)
 
-## Technology Used
+## Technologies Used
 
 * React.js (https://facebook.github.io/react/)
 * Material UI (http://www.material-ui.com/#/)
