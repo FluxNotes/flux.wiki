@@ -10,3 +10,4 @@ When completing an assigned JIRA task or sub-task involving coding, the followin
 7. Git pull request reviewed, all issues identified have been addressed, and pull request merged (after rebasing if master has changed) by a reviewer
 8. Additional technical components/libraries pulled in are documented on wiki (https://github.com/standardhealth/flux/wiki/Flux-Capture-Prototype-%28Flux-Notes%29 under Technologies Used)
 9. Note parsing updated if structured phrases change. Note parsing should always be tested if shortcut classes changed at all
+10. Make sure all date formatting and parsing is done using moment library instead of custom formatting functions. If you see any legacy cases of this in code you are editing, please replace them or add a JIRA to do it at least.
