@@ -21,7 +21,7 @@
 * Write initialize(contextManager, trigger) to call super.initialize(contextManager, trigger) and then get and store its parent context at this.parentContext
 * Write getShortcutType method that returns the # and the name of the shortcut in all lower case with no spaces or hyphens
 * Write getAsString() method that constructs the structured phrase based on the current values in the object
-* Write getForm() method that returns react component that can render a form for entering required data to contruct the associated structured phrase (used in slim mode only). A new form class which is a React component will have to be created within the forms package to support Slim mode.
+* Write getForm() method that returns react component that can render a form for entering required data to construct the associated structured phrase (used in slim mode only). A new form class which is a React component will have to be created within the forms package to support Slim mode.
 * Write setAttributeValue(name, value, publishChanges) method. Define name strings for each data value needed for structured phrases and set the appropriate one to the provided value on the data object using Patient. If isContext() is true, should call this.updateContextStatus(). Should end by calling this.onUpdate(this) and if publishChanges is true, call this.notifyValueChangeHandlers(name).
 * Write getAttributeValue(name) that can get the specified attribute off the data object and return it
 * Write updatePatient method that can update the Patient with the data object. Often a variable to indicate whether the data object was newly created in the constructor or not is needed and then set to false after creating the new entry on the Patient.
@@ -32,6 +32,7 @@
 * Write getLabel() to just return getShortcutType()
 * Write static getTriggers to return an array of trigger strings that cause this shortcut to be created
 ### Update ShortcutManager shortcuts list to include new shortcut. Key is the getShortcutType method result and the value is the shortcut’s class name
+### Update /forms/index.js to include the new shortcut form that was created 
 
 ## New # Creator Shortcut (child) [e.g., #progression-status]
 ### For child Creators (# data creators), create a class XXXCreator that extends CreatorShortcut. Usually the parent’s name is in there (e.g., ProgressionStatusCreator)
