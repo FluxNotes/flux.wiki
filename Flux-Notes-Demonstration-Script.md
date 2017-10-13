@@ -3,29 +3,33 @@
 
 ## Intro: 
 
--   My name is Dylan Phelan, I’m a developer here in health lab.
+-   My name is Dylan Phelan, I’m a developer here in the health lab.
 -   Today I’ll be demoing a prototype we’ve been developing called FluxNotes, an application that facilitates the capture of patient data without interrupting common clinician workflows.
--   The inspiration for FluxNotes comes from conversations we’ve had domain experts and clinical user groups. What comes through every time we talk? Clinical notes are, for most clinicians, the gold source of patient information. 
+-   The inspiration for FluxNotes comes from conversations we’ve had with domain experts and clinical user groups. What comes through every time we talk? Clinical notes are, for most clinicians, the gold source of patient information. 
 -   Conversely, Forms are the most common approach EHR's take to capture patient data, which work well in theory. 
 -   Problem: Clinicians are overburdened as is, and these forms are additional steps to their workflow that are not as effective in practice. 
--   Flux notes enables clinicians to rely on the workflows they know, recording clinical notes directly into an editor, while simultaneously aggregating and extracting structured patient data from semi-structured data in their notes.
--   This data not only provides the long term benefits of a structured, machine-computable electronic patient record, but provides immediate value to clinician’s in the form of condition-critical treatment summaries based on the patient’s structured data.
+-   FluxNotes enables clinicians to rely on the workflows they know, recording clinical notes directly into an editor, while simultaneously aggregating and extracting structured patient data from semi-structured data in their notes.
+-   This data not only provides the long term benefits of a structured, machine-computable electronic patient record, but provides immediate value to clinicians in the form of condition-critical treatment summaries based on the patient’s structured data.
 
 
 ## Set the stage, Clinical Note I: 
 
 -   Let’s imagine we’re a clinician sitting down to record one of our notes after an encounter with a patient.
--   In this scenario, Debra Hernandez just received a pathology report and writing out assessment of it. We can start the review with basic information regarding the patient. 
+-   In this scenario, Debra Hernandez just received a pathology report and we're writing an assessment of it. We can start the review with basic information regarding the patient. 
 -   (Start typing note: @name is a @age year old @gender presenting with @condition [select Lobular carcinoma]).
--   Structured patient information is pulled in from patient EHR, maintaining consistency and enabling template driven approaches to note generation. 
+-   Structured patient information is pulled in from patient EHR, maintaining consistency and enabling template driven approaches to note generation.
 
 
-## Left hand side: 
+## Top:
 
 -   Basic Demographics: At the very top we can see a small selection of basic demographic information for our patient.
--   Main Diagnosis: Below that, we can see that Debra has been diagnosed with Lobular carcinoma of the breast. 
--   Trays Arrow Keys: If the patient we were seeing had multiple care plans, we would be able to toggle from one treatment tray to the next, updating their current condition and the structured data relevant to treatment. 
--   Moving Down: Here we see a table of the structured data that is condition-critical for the patient’s current treatment. These data elements have been carefully selected by domain experts and clinical user groups as the information most necessary for effective and efficient treatment of breast cancer. 
+-   Main Diagnosis: On the right, we can see which current conditions the patient has. In this case, we can see Debra has been diagnosed with Lobular carcinoma of the breast.
+-   Condition Select: If the patient we were seeing had multiple care plans, we would be able to use the select box to update their current condition and the structured data relevant to treatment.
+
+
+## Left-hand side: 
+
+-   Problem Summary: Here we see a table of the structured data that is condition-critical for the patient’s current treatment. These data elements have been carefully selected by domain experts and clinical user groups as the information most necessary for effective and efficient treatment of breast cancer. 
 -   How: Flux notes plugs in with the patient’s EHR to retrieve their clinical information, and then filters this display to present only data that our clinical user group has identified as being critical to the treatment of the patient’s current condition – in this case breast cancer. 
 -   Different Backgrounds: Light blue for information retrieved from the EHR, light red to inform the clinician that some information is still missing from the patient’s structured data, without interrupting their current workflow. 
 -   Inserting Extracted Data: If there’s information in this summary we want in our notes, we can click these plus buttons to insert it directly into where we were typing last.
