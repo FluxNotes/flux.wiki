@@ -1,4 +1,4 @@
-# Flux Notes Demo
+# Flux Notes Demo Script
 
 
 ## Intro: 
