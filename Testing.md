@@ -16,7 +16,7 @@ This command will determine your machine's OS and run all possible tests. When i
 
 **Other Known Issues:** 
 
-- *Using Git Bash on Windows?* It may look like the test aren't working on your machine. Hit enter a second time after running your yarn test command. The specifics of why this happens are still unknown, but this should help when running your tests.
+- *Using Git Bash on Windows?* It may look like the test aren't running on your machine. Hit enter a second time after running your yarn test command. The specifics of why this happens are still unknown, but this should help when running your tests.
 
 
 ### Writing Tests 
