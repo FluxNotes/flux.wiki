@@ -8,4 +8,5 @@
 - [[Interaction Between REACT.js Components in Flux]]
 - [[Shorthand Context Problem]]
 - [[Style Guide]]
+- [[Testing]]
 - [[Demo Scenarios]] -- (out of date)
