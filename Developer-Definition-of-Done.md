@@ -18,7 +18,7 @@ When completing an assigned JIRA task or sub-task involving coding, the followin
 
 8. Git pull request reviewed, all issues identified have been addressed, and pull request merged (after rebasing if master has changed) by a reviewer
 
-9. Additional technical components/libraries pulled in are documented on [wiki](https://github.com/standardhealth/flux/wiki/Flux-Capture-Prototype-%28Flux-Notes%29 under Technologies Used)
+9. Additional technical components/libraries pulled in are documented on [wiki](https://github.com/standardhealth/flux/wiki/About-Flux-Notes#technologies-used)
 
 10. Note parsing updated if structured phrases change. Note parsing should always be tested if shortcut classes changed at all
 
