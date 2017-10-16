@@ -1,6 +1,3 @@
-# Testing: 
-
-
 ### Running tests 
 
 To run tests, go into the central project directory and run: 
