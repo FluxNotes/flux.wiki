@@ -8,11 +8,8 @@ When completing an assigned JIRA task or sub-task involving coding, the followin
    1. 4-space indents - convert any tabs to spaces
    2. Use public class field syntax for binding functions - ex. `handleChange = () => { ... };`
 
-4. Tested: Make sure unit testing is done with browser console open and resolve any warnings/errors that appear. In order for your code to be tested, and before it can be accepted in a pull request, the following must be done: 
-   1. Define backend tests for any functions your code defines or relies on. Right now, testing React behaviors isn't fully supported on the backend, but can be cursorily achieved by testing the components rendered. Back-end tests are found in `projectDirectory/test/backend`, are titled with the pattern `<fileToTest>.test.js`, and are organized in directories identically to the source files. That is, if you're testing a function found in `projectDirectory/src/patient/Patient.jsx`, you will define your test in a file found at `projectDirectory/test/backend/patient/Patient.test.js`.  If there is no file, you need to make one.
-   2. Define front-end tests for any new ui-components you define, as well as any components you rely on in your new feature. Front-end tests are found in `projectDirectory/test/ui` and are titled with the pattern `<viewToTest>.js`. That is, if you're testing a ui-component displayed when using the view `projectDirectory/src/view/SlimApp.jsx`, you will define your test in a file found at `projectDirectory/test/ui/SlimApp.js`. If there is no file, you need to make one.
-      *  **Do not add `.test` to the filename**. This will make the backend test script try to run this file, which will fail and make it look like your tests don't work
-
+4. Tested: Make sure old tests pass, that new tests have been written, and that any warnings/errors that appear in your browser console are resolved. For information on how to write new tests and how to run old tests, see our [testing page in our wiki](https://github.com/standardhealth/flux/wiki/Testing).
+ 
 5. Demonstration script updated and fully tested with changes in place
 
 6. Documented (comments in code, separate documentation on approach/api if will be reused). **N.B.** Cheat sheets should be updated if a structured phrase is changed
