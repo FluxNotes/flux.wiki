@@ -19,6 +19,7 @@ In addition, a no-patient version of the above concept has been created for situ
 * [React-FlexBox-Grid](https://roylee0704.github.io/react-flexbox-grid/), for flex-box driven bootstrap-style grids
 * [Slate.js](https://github.com/ianstormtaylor/slate), version 0.20.2 and below, our library of choice for an interactive editor
 * [React-Router v4](https://reacttraining.com/react-router/web/guides/philosophy), for browser routing
+* [react-day-picker](https://github.com/gpbl/react-day-picker), for selecting dates
 * [run-script-os](https://www.npmjs.com/package/run-script-os), for os-specific testing
 * [chai](http://chaijs.com/api/), for human-readable expectations
 * [testcafe](https://devexpress.github.io/testcafe/documentation/test-api/), for ui-driven testing 
