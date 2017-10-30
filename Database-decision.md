@@ -21,14 +21,15 @@ MySQL has recently introduced a JSON data type, and has a Javascript API. Howeve
  It is unclear if the licensing terms of MySQL would allow it to be used at a for-profit hospital.
 
 The Flux Notes code is is written in Javascript, and the chosen database must be accessible either by a Javascript client or HTTP.
+
 Searching the list at https://en.wikipedia.org/wiki/Document-oriented_database we find several that meet these criteria:
 
-Couchbase Server - started as a key-value store that added persistence. Distributed. N1QL query language. Aimed at realtime performance. 
-CouchDB - Stores data in JSON, query language is Javascript, HTTP API, Apache project. No database locking. 
-HyperDex - project inactive as of 2016.
-RethinkDB - creating company shut down, no longer offering support, open-sourced their code
-MongoDB - Interact with data in JSON (Stored in BSON), widely used, server-side Javascript execution possible
-TokuMX - fork of MongoDB for write-intensive workloads, otherwise very similar to MongoDB.
+* Couchbase Server - started as a key-value store that added persistence. Distributed. N1QL query language. Aimed at realtime performance. 
+* CouchDB - Stores data in JSON, query language is Javascript, HTTP API, Apache project. No database locking. 
+* HyperDex - project inactive as of 2016.
+* RethinkDB - creating company shut down, no longer offering support, open-sourced their code
+* MongoDB - Interact with data in JSON (Stored in BSON), widely used, server-side Javascript execution possible
+* TokuMX - fork of MongoDB for write-intensive workloads, otherwise very similar to MongoDB.
 
 
 Of these, the most viable options are CouchDB and MongoDB.
