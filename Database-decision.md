@@ -36,3 +36,4 @@ Of these, the most viable options are CouchDB and MongoDB.
 MongoDB has the larger set of third-party tools and will likely be more familiar to developers and installers of Flux Notes.
 For these reasons, Flux Notes should use MongoDB as its database.
 
+Searching in MongoDB is straightforward. For our most common use case, we will be querying for all Entries associated with a given patient, identified by shrId. To search the entire document collection for all documents with that shrId, the query is: db.entries.find( { shrId : "the ID value in GUID form" } )
