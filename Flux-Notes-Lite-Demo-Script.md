@@ -11,7 +11,7 @@ Demo
 4. Click Copy button
 5. Switch to Word with start of note in it and paste special text before PLAN heading
 
-#disease status is #Stable  based on #Physical exam  #as of #11/02/2017
+#disease status is #Stable  based on #Symptoms, #Physical exam  #as of #10/31/2017
 
 Her <paste>
 
