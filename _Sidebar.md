@@ -8,6 +8,7 @@
 - [[Developer Definition of Done]]
 - [[How To Create New Shortcuts]]
 - [[Interaction Between REACT.js Components in Flux]]
+- [[Naming Convention for Visual Components]]
 - [[Shorthand Context Problem]]
 - [[Style Guide]]
 - [[Testing]]
