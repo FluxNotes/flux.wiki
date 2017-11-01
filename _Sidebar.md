@@ -2,6 +2,7 @@
 - [[About Flux Notes]]
 - [[Data Standards for Breast Cancer]]
 - [[Demo Script]]
+- [[Flux Notes Lite Demo Script]]
 - [[Deployment Plan - Lite Mode]]
 - [[Database decision]]
 - [[Developer Definition of Done]]
