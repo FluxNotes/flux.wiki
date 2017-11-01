@@ -2,12 +2,12 @@ So that we may be more precise in our descriptions of FluxNotes' many components
 
 ![](https://github.com/standardhealth/flux/blob/timeline-summary-integration/docs/flux-ontology-2.png)
 
-1. "Views" are collections of one or more "panels" organized and displayed to the user based on:
+1. **"Views" **are collections of one or more "panels" organized and displayed to the user based on:
    1. The selected clinical event (e.g. pre-encounter, encounter, post-encounter, etc...)
    2. The user's role (e.g. surgical oncologist, nurse practitioner, etc...)
-2. "Panels" are collections of "sub-panels" or "components" grouped together by functional and/or ontological similarities. Originally many of our "panels" contained only one "component", and our original implementation blurred the line between these.  
-3. "Sub-Panels" are children of a parent "panel" that themselves are collections one or more "components" grouped together by functional and/or ontological similarities. For example, our context tray is an example of a "sub-panel" that is contained within the EditorPanel,  grouped together due to their functional similarity (i.e. our inserter buttons all interact with the editor the same way).
-4. "Components" are the smallest unit of functionality in our application. It should go without saying that "components" are react components, but so are all the other visual elements described above. A "component" is distinct in terms of the functionality and information it provides. For example, our Timeline is a "component" and our editor is a "component". 
+2. **"Panels"** are collections of "sub-panels" or "components" grouped together by functional and/or ontological similarities. Originally many of our "panels" contained only one "component", and our original implementation blurred the line between these.  
+3. **"Sub-Panels"** are children of a parent "panel" that themselves are collections one or more "components" grouped together by functional and/or ontological similarities. For example, our context tray is an example of a "sub-panel" that is contained within the EditorPanel,  grouped together due to their functional similarity (i.e. our inserter buttons all interact with the editor the same way).
+4. **"Components"** are the smallest unit of functionality in our application. It should go without saying that "components" are react components, but so are all the other visual elements described above. A "component" is distinct in terms of the functionality and information it provides. For example, our Timeline is a "component" and our editor is a "component". 
 
 Additionally, the Summary "panel" can be further subdivided into **"sections"** These "sections" are defined in SummaryMetaData and are implemented in the form of summary "components". For example, the summary panel has a Overall summary "section", a timeline "section", and will in the future have "sections" for labs, protocols, etc...
 
