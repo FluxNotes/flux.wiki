@@ -1,5 +1,3 @@
-# Minimap Evaluation
-
 ## Purpose
 The purpose of this evaluation is to determine the best approach for implementing all minimap features as designed for FluxNotes full version.
 
