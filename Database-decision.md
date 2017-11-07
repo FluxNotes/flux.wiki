@@ -26,6 +26,7 @@ Notional - We may in the future desire the ability to search across patients, fo
 
 `getListOfPatients(otherCriteria)`
 
+## Supporting these use cases
 To support these use cases with maximum flexibility, each Entry will be stored separately. To assemble a patient's entire record, the database adapter will query for all documents with a matching shrId.
 The more selective searches can add additional criteria to the query.
 
