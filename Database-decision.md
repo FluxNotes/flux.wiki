@@ -1,24 +1,30 @@
 Flux Notes currently loads a single patient's SHR from a static JSON file which contains a list of SHR Entries.
 We will evolve the storage capability in phases to support use cases as they become supported by Flux Notes.
 
-Phase 0 of database storage:
+### Phase 0 of database storage:
 Support the current API in use by our Data Access Layer, which is to get a single patient's record by passing their unique shrId identifier to the Data Access Layer.
-    getPatient(id)
-Phase 1:
+
+`getPatient(id)`
+### Phase 1:
 The Curation study will require the storage of records for multiple patients. To support this, we will need a way to list the patients in the database.
-    getListOfPatients()
-Phase 2: 
+
+`getListOfPatients()`
+### Phase 2: 
 When curating data, the notes will be edited to add structured phrases. The edited notes will be saved back to the database.
-    savePatient(patient)
-Phase 3: 
+
+`savePatient(patient)`
+### Phase 3: 
 Creation of new patients in Flux Notes. This generates a new shrId for the new patient.
-    newPatient()
-Phase 4:
+
+`newPatient()`
+### Phase 4:
 A more selective way to query patients based on criteria including the unique shrId and other fields such as entry type and entry ID.
-    getListOfPatients(shrIdList, otherCriteria)
-Phase 5: 
+
+`getListOfPatients(shrIdList, otherCriteria)`
+### Phase 5: 
 Notional - We may in the future desire the ability to search across patients, for example to find all Progression objects matching some criteria. The shrId will not be used in these calls.
-    getListOfPatients(otherCriteria)
+
+`getListOfPatients(otherCriteria)`
 
 To support these use cases with maximum flexibility, each Entry will be stored separately. To assemble a patient's entire record, the database adapter will query for all documents with a matching shrId.
 The more selective searches can add additional criteria to the query.
@@ -50,4 +56,5 @@ Of these, the most viable options are CouchDB and MongoDB.
 MongoDB has the larger set of third-party tools and will likely be more familiar to developers and installers of Flux Notes.
 For these reasons, Flux Notes should use MongoDB as its database.
 
-Searching in MongoDB is straightforward. For example, the Phase 0 use case will require a query for all Entries associated with a given patient, identified by shrId. To search the entire document collection for all documents with that shrId, the query is: `db.entries.find( { shrId : "the ID value in GUID form" } )`
+Searching in MongoDB is straightforward. For example, the Phase 0 use case will require a query for all Entries associated with a given patient, identified by shrId. To search the entire document collection for all documents with that shrId, the query is: 
+`db.entries.find( { shrId : "the ID value in GUID form" } )`
