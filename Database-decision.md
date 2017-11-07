@@ -58,4 +58,5 @@ MongoDB has the larger set of third-party tools and will likely be more familiar
 For these reasons, Flux Notes should use MongoDB as its database.
 
 Searching in MongoDB is straightforward. For example, the Phase 0 use case will require a query for all Entries associated with a given patient, identified by shrId. To search the entire document collection for all documents with that shrId, the query is: 
+
 `db.entries.find( { shrId : "the ID value in GUID form" } )`
