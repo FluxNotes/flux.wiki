@@ -26,4 +26,4 @@ In addition, a no-patient version of the above concept has been created for situ
 * [enzyme (currently 2.x)](https://github.com/airbnb/enzyme/tree/master/docs/api) & required subsidiary libraries, for react-behavior driven testing:
   * enzyme-adapter-react-15
   * react-test-renderer
-* [shr_rest_client](https://www.npmjs.com/package/shr_rest_client) module is used. This module is the generated javascript client implementation that is used to make REST API calls.
+* [shr_rest_client](https://www.npmjs.com/package/shr_rest_client) module is used. This module is the generated javascript client implementation of our Swagger API that is used to make REST API calls.
