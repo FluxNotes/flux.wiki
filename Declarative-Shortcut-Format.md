@@ -58,6 +58,9 @@ Creator Base shortcuts have a type of "CreatorBase". Creator base shortcuts don'
 #### updatePatient
     "": [{"object":"$parentValueObject", "listAttribute": "observation", "args": [ "$valueObject" ]}],
 
+    "updatePatient": [  {"object":"$valueObject", "method": "setAssessmentFocusReference", "args": [ "$parentValueObject"]},
+                        {"object":"patient", "method": "addEntryToPatientWithPatientFocalSubject", "args": [ "$valueObject" ]}],
+
 #### isContext
     "isContext": true,
 
@@ -69,8 +72,12 @@ Creator Base shortcuts have a type of "CreatorBase". Creator base shortcuts don'
 #### form
     "form": "StagingForm",
 
+#### formSpec
+Will be implemented in the future to auto-generate a form for a shortcut at runtime unless valueObjectAttributes can be expanded to support it instead.
+
 #### structuredPhrase
     "": "#staging #${T} #${N} #${M}",
+    "structuredPhrase": "#disease status is #${status} #based on #${reasons}${% relative to #reference date #${referenceDateDate}}${% #as of #${asOfDateDate}}",
 
 #### contextValueObjectEntryType
     "": "http://standardhealthrecord.org/oncology/BreastCancer",
@@ -88,219 +95,54 @@ NOT USED YET but will be when form generation is included?
 ### Creator Intermediary
 Creator Intermediary shortcuts have a type of "CreatorIntermediary". Creator intermediary shortcuts can only exist within a parent context and also are always their own context and can therefore have other creator intermediaries or creator child shortcuts as children to them.
 
+#### name
+    "name": "as of",
+
+#### valueObjectAttributes
+    "": [  {"name":"date", "toParentAttribute":"asOfDateDate","childShortcut":"DateCreator"} ],
+
+#### parentAttribute
+    "": "asOfDate",
+
+#### isContext
+    "": true,
+
+#### stringTriggers
+    "": [{ "name": "#as of", "description": "The date as of when the disease status was assessed."}],
+
+#### knownParentContexts
+    "": "ProgressionCreator",
+
+#### description
+    "":"The date as of when the disease status was assessed.",
+
+#### shortcutGroupName
+    "":"As Of Date"
+
 ### Creator Child
 Creator Child shortcuts have a type of "CreatorChild". Creator child shortcuts can only exist within a parent context and never establish their own context.
 
-  { "type": "CreatorBase",
-    "id": "StagingCreator",
-  },
-  { "type": "CreatorChild",
-    "id": "StagingTCreator",
-    "parentAttribute": "T",
-    "stringTriggers": {"category":"staging", "valueSet":"T", "args":"7", "prefix": "#"},
-    "knownParentContexts": "StagingCreator",
-    "description":"Describes the original (primary) tumor.",
-    "shortcutGroupName":"Tumor Size"
-  },
-  { "type": "CreatorChild",
-    "id": "StagingNCreator",
-    "parentAttribute": "N",
-    "stringTriggers": {"category":"staging", "valueSet":"N", "args":"7", "prefix": "#"},
-    "knownParentContexts": "StagingCreator",
-    "description":"Describes the degree to which the cancer has reached nearby lymph nodes.",
-    "shortcutGroupName":"Node Size"
-  },
-  { "type": "CreatorChild",
-    "id": "StagingMCreator",
-    "parentAttribute": "M",
-    "stringTriggers": {"category":"staging", "valueSet":"M", "args":"7", "prefix": "#"},
-    "knownParentContexts": "StagingCreator",
-    "description":"Whether or not the cancer has spread to other parts of the body.",
-    "shortcutGroupName":"Metastasis"
-  },
-  { "type": "CreatorBase",
-    "id": "ProgressionCreator",
-    "name": "disease status",
-    "getData": null,
-    "valueObject": "http://standardhealthrecord.org/oncology/Progression",
-    "valueObjectAttributes": [  {"name":"status", "attribute":"status", "isSettable":"true", "setMethod": "status", "childShortcut": "ProgressionStatusCreator"},
-                                {"name":"reasons", "attribute":"evidence[]", "isSettable":"true", "setMethod": "evidence", "childShortcut": "ProgressionReasonsCreator"},
-                                {"name":"referenceDate", "childShortcut": "ProgressionReferenceDateCreator"},
-                                {"name":"referenceDateDate", "attribute":"clinicallyRelevantTime", "isSettable":"true", "setMethod": "clinicallyRelevantTime" },
-                                {"name":"asOfDate", "childShortcut": "ProgressionAsOfDateCreator"},
-                                {"name":"asOfDateDate", "attribute":"asOfDate", "isSettable":"true", "setMethod": "asOfDate"} ],
-    "updatePatient": [  {"object":"$valueObject", "method": "setAssessmentFocusReference", "args": [ "$parentValueObject"]},
-                        {"object":"patient", "method": "addEntryToPatientWithPatientFocalSubject", "args": [ "$valueObject" ]}],
-    "isContext": true,
-    "stringTriggers": [{ "name": "#disease status", "description": "Determination of disease status is based on a number of complex variables which include objective measures like tumor growth, symptomatic criteria, patient reports information, and subjective evaluations."}],
-    "regexpTrigger": null,
-    "form": "ProgressionForm",
-    "formSpec": {   "title": "Disease Status",
-                    "attributes": [ {   "title":"Status", "type":"radioButtons", "values": {"category":"progression", "valueSet":"status"} },
-                                    {   "title":"Rationale for status", "type":"checkboxes", "values": {"category":"progression", "valueSet":"reason"}}
-                                  ]
-                },
-    "structuredPhrase": "#disease status is #${status} #based on #${reasons}${% relative to #reference date #${referenceDateDate}}${% #as of #${asOfDateDate}}",
-    "contextValueObjectEntryType": "http://standardhealthrecord.org/oncology/BreastCancer",
-    "knownParentContexts": "ConditionInserter",
-    "description": "Determination of disease status is based on a number of complex variables which include objective measures like tumor growth, symptomatic criteria, patient reports information, and subjective evaluations.",
-    "structuredPhraseDocumentation": "diseaseStatusSheet.pdf"
-  },
-  { "type": "CreatorChild",
-    "id": "ProgressionStatusCreator",
-    "parentAttribute": "status",
-    "stringTriggers": {"category":"progression", "valueSet":"status", "prefix": "#"},
-    "knownParentContexts": "ProgressionCreator",
-    "description":"Based on on the patient data available to the clinician at the time of evaluation.",
-    "shortcutGroupName":"Status"
-  },
-  { "type": "CreatorChild",
+#### subtype
     "subtype": "list",
-    "id": "ProgressionReasonsCreator",
-    "parentAttribute": "reasons",
-    "stringTriggers": {"category":"progression", "valueSet":"reason", "prefix": "#"},
-    "knownParentContexts": "ProgressionCreator",
-    "description":"Rationale for the choice of status.",
-    "shortcutGroupName":"Reason"
-  },
-  { "type": "CreatorIntermediary",
-    "id": "ProgressionAsOfDateCreator",
-    "name": "as of",
-    "valueObjectAttributes": [  {"name":"date", "toParentAttribute":"asOfDateDate","childShortcut":"DateCreator"} ],
-    "parentAttribute": "asOfDate",
-    "isContext": true,
-    "stringTriggers": [{ "name": "#as of", "description": "The date as of when the disease status was assessed."}],
-    "knownParentContexts": "ProgressionCreator",
-    "description":"The date as of when the disease status was assessed.",
-    "shortcutGroupName":"As Of Date"
-  },
-  { "type": "CreatorIntermediary",
-    "id": "ProgressionReferenceDateCreator",
-    "name": "reference date",
-    "valueObjectAttributes": [  {"name":"date", "toParentAttribute":"referenceDateDate","childShortcut":"DateCreator"} ],
-    "parentAttribute": "referenceDate",
-    "isContext": true,
-    "stringTriggers": [{ "name": "#reference date", "description": "The date relative to which the diseases status is assessed."}],
-    "knownParentContexts": "ProgressionCreator",
-    "description":"The date relative to which the diseases status is assessed.",
-    "shortcutGroupName":"Reference Date"
-  },
-  { "type": "CreatorBase",
-    "id": "ToxicityCreator",
-    "name": "toxicity",
-    "getData": null,
-    "valueObject": "http://standardhealthrecord.org/oncology/ToxicReactionToTreatment",
-    "valueObjectAttributes": [  {"name":"grade", "attribute":"adverseEventGrade", "isSettable":"true", "setMethod": "adverseEventGrade", "childShortcut": "ToxicityGradeCreator"},
-                                {"name":"adverseEvent", "attribute":"adverseEvent", "isSettable":"true", "setMethod": "adverseEvent", "childShortcut": "ToxicityAdverseEventCreator"},
-                                {"name":"attribution", "attribute":"causeCategory", "isSettable":"true", "setMethod": "causeCategory", "childShortcut": "ToxicityAttributionCreator"} ],
-    "isContext": true,
-    "stringTriggers": [{ "name": "#toxicity", "description": "Side effects to treatment, important for effective evaluation of disease and treatment, based on Common Terminology Criteria for Adverse Events (CTCAE) version 4.03 (June 14, 2010)."}],
-    "regexpTrigger": null,
-    "form": "ToxicityForm",
-    "structuredPhrase": "#toxicity of #${grade} #${adverseEvent}${% related to #${attribution}}",
-    "contextValueObjectEntryType": "http://standardhealthrecord.org/oncology/BreastCancer",
-    "knownParentContexts": "ConditionInserter",
-    "description": "Side effects to treatment, important for effective evaluation of disease and treatment, based on Common Terminology Criteria for Adverse Events (CTCAE) version 4.03 (June 14, 2010).",
-    "structuredPhraseDocumentation": "toxicitySheet.pdf"
-  },
-  { "type": "CreatorChild",
-    "id": "ToxicityGradeCreator",
-    "parentAttribute": "grade",
-    "stringTriggers": {"category":"toxicity", "valueSet":"grade", "prefix": "#"},
-    "knownParentContexts": "ToxicityCreator",
-    "description":"The severity of the adverse event. The CTCAE displays Grades 1 through 5 with unique clinical descriptions of severity for each adverse event.",
-    "shortcutGroupName":"Grade"
-  },
-  { "type": "CreatorChild",
-    "id": "ToxicityAdverseEventCreator",
-    "parentAttribute": "adverseEvent",
-    "stringTriggers": {"category":"toxicity", "valueSet":"adverseEvent", "prefix": "#"},
-    "knownParentContexts": "ToxicityCreator",
-    "description":"Any unfavorable and unintended sign, symptom, or disease temporally associated with the use of a medical treatment or procedure that may or may not be considered related to the medical treatment or procedure.",
-    "shortcutGroupName":"Adverse Event"
-  },
-  { "type": "CreatorChild",
-    "id": "ToxicityAttributionCreator",
-    "parentAttribute": "attribution",
-    "stringTriggers": {"category":"toxicity", "valueSet":"attribution", "prefix": "#"},
-    "knownParentContexts": "ToxicityCreator",
-    "description":"The relationship of the event or cause to the adverse event.",
-    "shortcutGroupName":"Attribution"
-  },
-  { "type": "CreatorBase",
-    "id": "ClinicalTrialCreator",
-    "name": "clinical trial",
-    "getData": null,
-    "valueObject": "http://standardhealthrecord.org/base/Study",
-    "valueObjectAttributes": [  {"name":"title", "attribute":"title", "isSettable":"true", "setMethod": "title", "childShortcut": "ClinicalTrialTitleCreator"},
-                                {"name":"enrollmentDate", "childShortcut": "ClinicalTrialEnrollmentDateCreator"},
-                                {"name":"enrollmentDateDate", "attribute":"enrollmentDate", "isSettable":"true", "setMethod": "enrollmentDate"},
-                                {"name":"endDate", "childShortcut": "ClinicalTrialEndDateCreator"},
-                                {"name":"endDateDate", "attribute":"endDate", "isSettable":"true", "setMethod": "endDate"}
-                             ],
-    "isContext": true,
-    "stringTriggers": [{ "name": "#clinical trial", "description": "Support specifying the enrollment or end date for the patient in a clinical trial."}],
-    "regexpTrigger": null,
-    "form": "ClinicalTrialForm",
-    "structuredPhrase": "#clinical trial #${title}${% #enrolled on #${enrollmentDateDate}}${% #ended on #${endDateDate}}",
-    "knownParentContexts": "Patient",
-    "description": "Support specifying the enrollment or end date for the patient in a clinical trial.",
-    "structuredPhraseDocumentation": "clinicalTrialSheet.pdf"
-  },
-  { "type": "CreatorIntermediary",
-    "id": "ClinicalTrialEnrollmentDateCreator",
-    "name": "enrolled on",
-    "valueObjectAttributes": [  {"name":"date", "toParentAttribute":"enrollmentDateDate", "childShortcut":"DateCreator"} ],
-    "parentAttribute": "enrollmentDate",
-    "isContext": true,
-    "stringTriggers": [{ "name": "#enrolled on", "description": "The date the patient was enrolled in the clinical trial."}],
-    "knownParentContexts": "ClinicalTrialCreator",
-    "description":"The date the patient was enrolled in the clinical trial.",
-    "shortcutGroupName":"Enrollment Date"
-  },
-  { "type": "CreatorIntermediary",
-    "id": "ClinicalTrialEndDateCreator",
-    "name": "ended on",
-    "valueObjectAttributes": [  {"name":"date", "toParentAttribute":"endDateDate", "childShortcut":"DateCreator"} ],
-    "parentAttribute": "endDate",
-    "isContext": true,
-    "stringTriggers": [{ "name": "#ended on", "description": "The date when the patient's involvement in clinical trial ended."}],
-    "knownParentContexts": "ClinicalTrialCreator",
-    "description":"The date when the patient's involvement in clinical trial ended.",
-    "shortcutGroupName":"End Date"
-  },
-  { "type": "CreatorBase",
-    "id": "DeceasedCreator",
-    "name": "deceased",
-    "getData": null,
-    "valueObject": "http://standardhealthrecord.org/actor/Deceased",
-    "valueObjectAttributes": [  {"name":"date", "attribute":"dateOfDeath", "isSettable":"true", "setMethod": "dateOfDeath", "childShortcut": "DateCreator"} ],
-    "updatePatient": [{"object":"patient", "method": "setDeceased", "args": [ "$valueObject" ]}],
-    "isContext": true,
-    "stringTriggers": [{ "name": "#deceased", "description": "An indication that the person is no longer living, given by a date"}],
-    "regexpTrigger": null,
-    "form": "DeceasedForm",
-    "structuredPhrase": "#deceased #${date}",
-    "knownParentContexts": "Patient",
-    "description": "An indication that the person is no longer living as of the specified date.",
-    "structuredPhraseDocumentation": "deceasedSheet.pdf"
-  },
-  { "type": "CreatorChild",
-    "id": "DateCreator",
-    "parentAttribute": "date",
-    "stringTriggers": [{ "name": "#date", "description": "A date"}],
-    "regexpTrigger": "(#\\d{1,2}\\/\\d{1,2}\\/\\d{4})",
-    "picker": "date-id",
-    "description":"Allows entry of a date.",
-    "shortcutGroupName":"Date"
-  },
-  { "type": "CreatorChild",
-    "id": "ClinicalTrialTitleCreator",
-    "parentAttribute": "title",
-    "stringTriggers": [ {"category":"clinicalTrial", "valueSet":"clinicalTrials", "prefix": "#"},
-                        { "name": "#title", "description": "Pick list for clinical trial"}],
-    "picker": { "category": "clinicalTrial", "valueSet": "clinicalTrials", "prefix": "#"},
-    "knownParentContexts": "ClinicalTrialCreator",
-    "description":"Allows selection of the clinical trial.",
-    "shortcutGroupName":"Clinical Trial"
-  }
+
+#### parentAttribute
+    "parentAttribute": "T",
+
+#### stringTriggers
+    "": {"category":"staging", "valueSet":"T", "args":"7", "prefix": "#"},
+
+#### regexpTrigger
+    "": "(#\\d{1,2}\\/\\d{1,2}\\/\\d{4})",
+
+#### picker
+    "": "date-id",
+    "": { "category": "clinicalTrial", "valueSet": "clinicalTrials", "prefix": "#"},
+
+#### knownParentContexts
+    "": "StagingCreator",
+
+#### description
+    "":"Describes the original (primary) tumor.",
+
+#### shortcutGroupName
+    "":"Tumor Size"
