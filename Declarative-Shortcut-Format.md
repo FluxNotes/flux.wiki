@@ -18,18 +18,29 @@ In general, shortcuts exist within a context hierarchy. Many shortcuts require s
 Insert Value shortcuts have a type of "InsertValue". Insert Value shortcuts are used to insert structured pieces of information from the patient's record. The properties supported within the declaration of an Insert Value shortcut (other than Id and Type) are each described below.
 
 #### getData
+Specifies how the insert value shortcut should get the value it will insert. The value is an object in one of two forms. 
 
+##### Form 1
     "getData": {"object": "patient", "method": "getMRN"},
+
+In form 1, object and method properties are supplied. The method is invoked on the specified object. The object can be "patient" to invoke a method on the patient. The object can be "parent" to invoke a method on the value object (an object in the model based on the SHR) associated with the parent context.
+
+##### Form 2
     "getData": {"string": "${name} is a ${age} year old ${gender}",
                 "params":{"age": {"object": "patient", "method": "getAge"},
                           "gender": {"object": "patient", "method": "getGender"},
                           "name": {"object": "patient", "method": "getName"}
                          }
                }
+
+##### Form 3
     "getData": {"object": "patient", "method": "getConditions", "itemKey": "entryInfo.entryId", "itemContext":"specificType.value.coding.0.displayText.value"},
+
+##### Form 4
     "getData": {"object": "parent", "attribute": "stage"},
 
 #### isContext
+For this shortcut to establish as a context for other shortcuts, this property must be true.
 
 #### stringTriggers
     "stringTriggers": [{"name":"@mrn", "description": "Medical Reference Number for patient"}],
@@ -38,7 +49,7 @@ Insert Value shortcuts have a type of "InsertValue". Insert Value shortcuts are 
     "": "Patient",
 
 #### disabled
-If left out, shortcut is not disabled.
+If this property is specified with a true value, the shortcut will not be included in any FullApp instances. If left out, shortcut is not disabled and can appear in any FullApp instances.
 
 ### Creator Base
 Creator Base shortcuts have a type of "CreatorBase". Creator base shortcuts don't have parents other than the patient and typically establish their own context as well.
