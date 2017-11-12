@@ -23,7 +23,7 @@ Specifies how the insert value shortcut should get the value it will insert. The
 ##### Form 1
     "getData": {"object": "patient", "method": "getMRN"},
 
-In form 1, object and method properties are supplied. The method is invoked on the specified object. The object can be "patient" to invoke a method on the patient. The object can be "parent" to invoke a method on the value object (an object in the model based on the SHR) associated with the parent context.
+In form 1, object and method properties are supplied. The method is invoked on the specified object. The object can be "patient" to invoke a method on the patient.
 
 ##### Form 2
     "getData": {"string": "${name} is a ${age} year old ${gender}",
@@ -33,11 +33,17 @@ In form 1, object and method properties are supplied. The method is invoked on t
                          }
                }
 
+In form 2, 
+
 ##### Form 3
     "getData": {"object": "patient", "method": "getConditions", "itemKey": "entryInfo.entryId", "itemContext":"specificType.value.coding.0.displayText.value"},
 
+In form 3, 
+
 ##### Form 4
     "getData": {"object": "parent", "attribute": "stage"},
+
+In form 4, the object property has a value of "parent" to get the value of a property of the value object (an object in the model based on the SHR) associated with the parent context. The attribute property specifies the name of the property to get.
 
 #### isContext
 For this shortcut to establish as a context for other shortcuts, this property must be true.
