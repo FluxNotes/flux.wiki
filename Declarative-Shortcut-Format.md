@@ -1,5 +1,5 @@
 # Declarative Shortcut
-Shortcuts are defined via a JSON file now. Only slim mode forms now require coding and a future update should make that optional by generating a form for a shortcut at runtime based on its declaration. This document describes the current JSON format for declaring shortcuts.
+Shortcuts are defined via a JSON file now. The file is in the flux project's src/shortcuts folder. Only slim mode forms now require coding and a future update should make that optional by generating a form for a shortcut at runtime based on its declaration. This document describes the current JSON format for declaring shortcuts that can be used in slim and full modes (with the exception of the forms in slim mode as noted).
 
 ## Overall Declarative Shortcut File Structure
 The declarative shortcut file is in JSON format and consists of a list of shortcut definition objects. Each shortcut definition object has a type property and an id property.
