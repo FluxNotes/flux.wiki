@@ -125,7 +125,7 @@ This form results in a list being retrieved from the Value Set Manager. The "cat
 Some shortcuts support triggers that follow a certain format instead of or in addition to being a specific string. For example, the Date Creator shortcut support specifying a date preceded by a hashtag (#12/12/2015). This property supports specifying a regular expression that triggers can match to trigger this shortcut. Regular expression triggers do not work for autocomplete and do not appear in the right context area of the editor, but they can be entered in the editor. Often they have an associated picker that can be triggered via a string trigger (e.g., #date).
 
 #### form
-    "form": "StagingForm",
+The "form" property specifies the name of the REACT component representing the form to display in slim mode for this shortcut.
 
 #### formSpec
 Will be implemented in the future to auto-generate a form for a shortcut at runtime unless valueObjectAttributes can be expanded to support it instead.
