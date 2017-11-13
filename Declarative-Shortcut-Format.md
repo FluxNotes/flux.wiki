@@ -50,7 +50,15 @@ In form 4, the "object" property has a value of "parent" to get the value of a p
 For this shortcut to establish as a context for other shortcuts, this property must be true.
 
 #### stringTriggers
-The "stringTriggers" property specifies a list of object; each specifies one string that can be used to trigger the shortcut. The "name" provides the exact string including any prefix while the "description" provides a string describing what the shortcut does when initiated using the specified trigger string.
+The "stringTriggers" property specifies a list of object; each specifies one string that can be used to trigger the shortcut. Each item in the list can take on one of the following forms.
+
+##### Form 1
+    {"name":"@stage", "description": "Stage of cancer based on AJCC"}
+The "name" provides the exact string including any prefix while the "description" provides a string describing what the shortcut does when initiated using the specified trigger string.
+
+##### Form 2
+    {"category":"staging", "valueSet":"T", "args":"7", "prefix": "#"}
+This form results in a list being retrieved from the Value Set Manager. The "category" and "valueSet" properties indicate which list to return. The "args" property can be used to provide an argument to the Value Set Manager retrieval. For example, the args value of 7 indicates that the 7th edition of the AJCC staging T values should be used. Finally, the "prefix" property indicates that each value retrieved should have the provided value put before it.
 
 #### knownParentContexts
 The "knownParentContexts" property specifies any parent contexts that the current shortcut can exist within. Not all shortcuts know their parents; in those cases, the parents know their children instead. That is the case for many generic shortcuts used for multiple parent shortcuts like the DateCreator for example. If the context is "Patient" then the shortcut can be used within the patient context. In all other cases, the parent context must be the valid id of another shortcut.
@@ -86,10 +94,6 @@ The "setMethod" property indicates the setter property on the value object to us
 The "childShortcut" property indicates what child shortcut (by its id) sets this attribute on this creator. Child shortcuts are used to show what shortcuts make sense when the current shortcut is the active context.
 
 #### updatePatient
-
-    ,
-                        {"object":"patient", "method": "addEntryToPatientWithPatientFocalSubject", "args": [ "$valueObject" ]}],
-
 The "updatePatient" property provides the list of methods to call in order to update the patient based on the value object set by the this shortcut. Each element of the list can take 1 of 2 different forms.
 
 ##### Form 1
@@ -98,17 +102,27 @@ The "updatePatient" property provides the list of methods to call in order to up
 For form 1, the object
 
 ##### Form 2
+    {"object":"patient", "method": "addEntryToPatientWithPatientFocalSubject", "args": [ "$valueObject" ]}],
     {"object":"$valueObject", "method": "setAssessmentFocusReference", "args": [ "$parentValueObject"]}
 
 For form 2, 
 
 #### isContext
-    "isContext": true,
+For this shortcut to establish as a context for other shortcuts, this property must be true.
 
 #### stringTriggers
-    "stringTriggers": [{ "name": "#staging", "description": "The stage of a cancer, assessed according to the standard established by American Joint Committee on Cancer (AJCC). TNM Stage Grouping categorizes the progression of cancer using the Roman Numeral system."}],
+The "stringTriggers" property specifies a list of object; each specifies one string that can be used to trigger the shortcut. Each item in the list can take on one of the following forms.
+
+##### Form 1
+    {"name":"@stage", "description": "Stage of cancer based on AJCC"}
+The "name" provides the exact string including any prefix while the "description" provides a string describing what the shortcut does when initiated using the specified trigger string.
+
+##### Form 2
+    {"category":"staging", "valueSet":"T", "args":"7", "prefix": "#"}
+This form results in a list being retrieved from the Value Set Manager. The "category" and "valueSet" properties indicate which list to return. The "args" property can be used to provide an argument to the Value Set Manager retrieval. For example, the args value of 7 indicates that the 7th edition of the AJCC staging T values should be used. Finally, the "prefix" property indicates that each value retrieved should have the provided value put before it.
 
 #### regexpTrigger
+Some shortcuts support triggers that follow a certain format instead of or in addition to being a specific string. For example, the Date Creator shortcut support specifying a date preceded by a hashtag (#12/12/2015). This property supports specifying a regular expression that triggers can match to trigger this shortcut. Regular expression triggers do not work for autocomplete and do not appear in the right context area of the editor, but they can be entered in the editor. Often they have an associated picker that can be triggered via a string trigger (e.g., #date).
 
 #### form
     "form": "StagingForm",
@@ -117,17 +131,21 @@ For form 2,
 Will be implemented in the future to auto-generate a form for a shortcut at runtime unless valueObjectAttributes can be expanded to support it instead.
 
 #### structuredPhrase
-    "": "#staging #${T} #${N} #${M}",
-    "structuredPhrase": "#disease status is #${status} #based on #${reasons}${% relative to #reference date #${referenceDateDate}}${% #as of #${asOfDateDate}}",
+    "#staging #${T} #${N} #${M}"
+    "#disease status is #${status} #based on #${reasons}${% relative to #reference date #${referenceDateDate}}
+
+
 
 #### contextValueObjectEntryType
-    "": "http://standardhealthrecord.org/oncology/BreastCancer",
+    "http://standardhealthrecord.org/oncology/BreastCancer",
+
+
 
 #### knownParentContexts
-    "": "ConditionInserter",
+The "knownParentContexts" property specifies any parent contexts that the current shortcut can exist within. Not all shortcuts know their parents; in those cases, the parents know their children instead. That is the case for many generic shortcuts used for multiple parent shortcuts like the DateCreator for example. If the context is "Patient" then the shortcut can be used within the patient context. In all other cases, the parent context must be the valid id of another shortcut.
 
 #### description
-    "": "The stage of a cancer, assessed according to the standard established by American Joint Committee on Cancer (AJCC). TNM Stage Grouping categorizes the progression of cancer using the Roman Numeral system.",
+The "description" property provides a description for the shortcut to be used in the slim mode.
 
 #### structuredPhraseDocumentation
     "": "stagingSheet.pdf"
@@ -146,16 +164,24 @@ Creator Intermediary shortcuts have a type of "CreatorIntermediary". Creator int
     "": "asOfDate",
 
 #### isContext
-    "": true,
+For this shortcut to establish as a context for other shortcuts, this property must be true.
 
 #### stringTriggers
-    "": [{ "name": "#as of", "description": "The date as of when the disease status was assessed."}],
+The "stringTriggers" property specifies a list of object; each specifies one string that can be used to trigger the shortcut. Each item in the list can take on one of the following forms.
+
+##### Form 1
+    {"name":"@stage", "description": "Stage of cancer based on AJCC"}
+The "name" provides the exact string including any prefix while the "description" provides a string describing what the shortcut does when initiated using the specified trigger string.
+
+##### Form 2
+    {"category":"staging", "valueSet":"T", "args":"7", "prefix": "#"}
+This form results in a list being retrieved from the Value Set Manager. The "category" and "valueSet" properties indicate which list to return. The "args" property can be used to provide an argument to the Value Set Manager retrieval. For example, the args value of 7 indicates that the 7th edition of the AJCC staging T values should be used. Finally, the "prefix" property indicates that each value retrieved should have the provided value put before it.
 
 #### knownParentContexts
-    "": "ProgressionCreator",
+The "knownParentContexts" property specifies any parent contexts that the current shortcut can exist within. Not all shortcuts know their parents; in those cases, the parents know their children instead. That is the case for many generic shortcuts used for multiple parent shortcuts like the DateCreator for example. If the context is "Patient" then the shortcut can be used within the patient context. In all other cases, the parent context must be the valid id of another shortcut.
 
 #### description
-    "":"The date as of when the disease status was assessed.",
+The "description" property provides a description for the shortcut to be used in the slim mode.
 
 #### shortcutGroupName
     "":"As Of Date"
@@ -170,20 +196,27 @@ Creator Child shortcuts have a type of "CreatorChild". Creator child shortcuts c
     "parentAttribute": "T",
 
 #### stringTriggers
-    "": {"category":"staging", "valueSet":"T", "args":"7", "prefix": "#"},
+The "stringTriggers" property specifies a list of object; each specifies one string that can be used to trigger the shortcut. Each item in the list can take on one of the following forms.
+
+##### Form 1
+    {"name":"@stage", "description": "Stage of cancer based on AJCC"}
+The "name" provides the exact string including any prefix while the "description" provides a string describing what the shortcut does when initiated using the specified trigger string.
+
+##### Form 2
+    {"category":"staging", "valueSet":"T", "args":"7", "prefix": "#"}
+This form results in a list being retrieved from the Value Set Manager. The "category" and "valueSet" properties indicate which list to return. The "args" property can be used to provide an argument to the Value Set Manager retrieval. For example, the args value of 7 indicates that the 7th edition of the AJCC staging T values should be used. Finally, the "prefix" property indicates that each value retrieved should have the provided value put before it.
 
 #### regexpTrigger
-    "": "(#\\d{1,2}\\/\\d{1,2}\\/\\d{4})",
-
+Some shortcuts support triggers that follow a certain format instead of or in addition to being a specific string. For example, the Date Creator shortcut support specifying a date preceded by a hashtag (#12/12/2015). This property supports specifying a regular expression that triggers can match to trigger this shortcut. Regular expression triggers do not work for autocomplete and do not appear in the right context area of the editor, but they can be entered in the editor. Often they have an associated picker that can be triggered via a string trigger (e.g., #date).
 #### picker
     "": "date-id",
     "": { "category": "clinicalTrial", "valueSet": "clinicalTrials", "prefix": "#"},
 
 #### knownParentContexts
-    "": "StagingCreator",
+The "knownParentContexts" property specifies any parent contexts that the current shortcut can exist within. Not all shortcuts know their parents; in those cases, the parents know their children instead. That is the case for many generic shortcuts used for multiple parent shortcuts like the DateCreator for example. If the context is "Patient" then the shortcut can be used within the patient context. In all other cases, the parent context must be the valid id of another shortcut.
 
 #### description
-    "":"Describes the original (primary) tumor.",
+The "description" property provides a description for the shortcut to be used in the slim mode.
 
 #### shortcutGroupName
-    "":"Tumor Size"
+The "shortcutGroupName" property is used to group shortcuts together within the right context area of the editor. This property provides the label to show within the context area.
