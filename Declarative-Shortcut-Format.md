@@ -66,6 +66,7 @@ The "knownParentContexts" property specifies any parent contexts that the curren
 #### disabled
 If this property is specified with a true value, the shortcut will not be included in any FullApp instances. If left out, shortcut is not disabled and can appear in any FullApp instances.
 
+
 ### Creator Base
 Creator Base shortcuts have a type of "CreatorBase". Creator base shortcuts don't have parents other than the patient and typically establish their own context as well.
 
@@ -99,13 +100,13 @@ The "updatePatient" property provides the list of methods to call in order to up
 ##### Form 1
     {"object":"$parentValueObject", "listAttribute": "observation", "args": [ "$valueObject" ]}
 
-For form 1, the object
+For form 1, the creator shortcut results in a new object being added to an existing list of objects. The "listAttribute" property specifies the attribute on the object specified by the "object" property that is a list of objects that this creator shortcut will add to. The object specified can be $parentValueObject or $valueObject. In addition, the "args" property specifies what arguments to use when setting the list attribute. Args will typically be a single item and be the $valueObject in this case. The example above adds the current creator shortcut's value object (that it created) to the observation list of the parent value object.
 
 ##### Form 2
     {"object":"patient", "method": "addEntryToPatientWithPatientFocalSubject", "args": [ "$valueObject" ]}],
     {"object":"$valueObject", "method": "setAssessmentFocusReference", "args": [ "$parentValueObject"]}
 
-For form 2, 
+For form 2, the method specified by the "method" property is invoked on the object specified by the "object" property passing the arguments provided by the "args" property. The object can be patient (method is invoked on the current patient), $valueObject (the method is invoked on the this shortcut's value object), or $parentValueObject (the method is invoked on this shortcut's parent's value object. The arguments can be simple values or be $valueObject or $parentValueObject to pass this shortcut's value object or its parent's value object respectively.
 
 #### isContext
 For this shortcut to establish as a context for other shortcuts, this property must be true.
@@ -139,7 +140,7 @@ The "structuredPhrase" property is used in slim mode to format the structured ph
 #### contextValueObjectEntryType
     "http://standardhealthrecord.org/oncology/BreastCancer",
 
-
+This property is currently not used, but could be supported in the future to enforce that the context of this shortcut must be of the specified type.
 
 #### knownParentContexts
 The "knownParentContexts" property specifies any parent contexts that the current shortcut can exist within. Not all shortcuts know their parents; in those cases, the parents know their children instead. That is the case for many generic shortcuts used for multiple parent shortcuts like the DateCreator for example. If the context is "Patient" then the shortcut can be used within the patient context. In all other cases, the parent context must be the valid id of another shortcut.
@@ -148,8 +149,8 @@ The "knownParentContexts" property specifies any parent contexts that the curren
 The "description" property provides a description for the shortcut to be used in the slim mode.
 
 #### structuredPhraseDocumentation
-    "": "stagingSheet.pdf"
-this property is NOT USED YET but may be when form generation is included.
+This property is NOT USED YET but may be when form generation is included.
+
 
 ### Creator Intermediary
 Creator Intermediary shortcuts have a type of "CreatorIntermediary". Creator intermediary shortcuts can only exist within a parent context and also are always their own context and can therefore have other creator intermediaries or creator child shortcuts as children to them.
@@ -207,7 +208,7 @@ Creator Child shortcuts have a type of "CreatorChild". Creator child shortcuts c
 #### subtype
     "subtype": "list"
 
-Indicating that a creator child shortcut is a list causes the setting of the parent attribute to get the current list value, add the new item to it, and then set the current list value. If a creator child represents a list attribute of the parent, this property should be included to make sure it behaves correctly.
+Indicating that a creator child shortcut is a list using this property causes the setting of the parent attribute to get the current list value, add the new item to it, and then set the current list value. If a creator child represents a list attribute of the parent, this property should be included to make sure it behaves correctly.
 
 #### parentAttribute
 The "parentAttribute" property indicates the name of the attribute on the parent shortcut that this shortcut sets. The attribute must be defined on the parent shortcut (either a Creator Base or Creator Intermediary) in its valueObjectAttributes.
