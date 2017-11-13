@@ -18,12 +18,12 @@ In general, shortcuts exist within a context hierarchy. Many shortcuts require s
 Insert Value shortcuts have a type of "InsertValue". Insert Value shortcuts are used to insert structured pieces of information from the patient's record. The properties supported within the declaration of an Insert Value shortcut (other than Id and Type) are each described below.
 
 #### getData
-Specifies how the insert value shortcut should get the value it will insert. The value is an object in one of two forms. 
+Specifies how the insert value shortcut should get the value it will insert. The value is an object in one of four forms. 
 
 ##### Form 1
     "getData": {"object": "patient", "method": "getMRN"},
 
-In form 1, object and method properties are supplied. The method is invoked on the specified object. The object can be "patient" to invoke a method on the patient.
+In form 1, "object" and "method" properties are supplied. The method is invoked on the specified object. The object can be "patient" to invoke a method on the patient.
 
 ##### Form 2
     "getData": {"string": "${name} is a ${age} year old ${gender}",
@@ -33,26 +33,27 @@ In form 1, object and method properties are supplied. The method is invoked on t
                          }
                }
 
-In form 2, 
+In form 2, a "string" property specifying the string to insert is provided. That string has variables in it indicating by ${name} what to insert. Name within ${name} specifies a lookup within the second property called "params." The name is looked up and an object is returned. That object should follow one of the forms specified to resolve to the value to replace the ${name} variable with within the string.
 
 ##### Form 3
-    "getData": {"object": "patient", "method": "getConditions", "itemKey": "entryInfo.entryId", "itemContext":"specificType.value.coding.0.displayText.value"},
+    "getData": {"object": "patient", "method": "getConditions", 
+                "itemKey": "entryInfo.entryId", "itemContext":"specificType.value.coding.0.displayText.value"},
 
-In form 3, 
+In form 3, four properties are provided within the object. The "method" property specifies the method to call on the "object" property. If object is patient, then the method is invoked on the patient. No other options are supported right now. The result of that method is a list of objects from the model (e.g., Conditions in the example above). The resulting array of objects is mapped into a new object array contains itemKey and itemContext properties. The values of those properties for a specific object returned is given by the specified "itemKey" and "itemContext" properties. The values of those properties specify a path of properties to resolve against the each returned object. For the example above, the itemKey for each returned object would be set to the entryId property of the entryInfo property of the condition. Note that .0 means the first element of an array as normally allowed in JavaScript.
 
 ##### Form 4
     "getData": {"object": "parent", "attribute": "stage"},
 
-In form 4, the object property has a value of "parent" to get the value of a property of the value object (an object in the model based on the SHR) associated with the parent context. The attribute property specifies the name of the property to get.
+In form 4, the "object" property has a value of "parent" to get the value of a property of the value object (an object in the model based on the SHR) associated with the parent context. The "attribute" property specifies the name of the property to get.
 
 #### isContext
 For this shortcut to establish as a context for other shortcuts, this property must be true.
 
 #### stringTriggers
-    "stringTriggers": [{"name":"@mrn", "description": "Medical Reference Number for patient"}],
+The "stringTriggers" property specifies a list of object; each specifies one string that can be used to trigger the shortcut. The "name" provides the exact string including any prefix while the "description" provides a string describing what the shortcut does when initiated using the specified trigger string.
 
 #### knownParentContexts
-    "": "Patient",
+The "knownParentContexts" property specifies any parent contexts that the current shortcut can exist within. Not all shortcuts know their parents; in those cases, the parents know their children instead. That is the case for many generic shortcuts used for multiple parent shortcuts like the DateCreator for example. If the context is "Patient" then the shortcut can be used within the patient context. In all other cases, the parent context must be the valid id of another shortcut.
 
 #### disabled
 If this property is specified with a true value, the shortcut will not be included in any FullApp instances. If left out, shortcut is not disabled and can appear in any FullApp instances.
@@ -61,16 +62,18 @@ If this property is specified with a true value, the shortcut will not be includ
 Creator Base shortcuts have a type of "CreatorBase". Creator base shortcuts don't have parents other than the patient and typically establish their own context as well.
 
 #### Name
-    "name": "staging",
+The "name" property provides a human-readable name to use for this shortcut. The string is used, for example, when the shortcut is a context and has a tab for its potential children in the context panel next to the editor.
 
 #### valueObject
-    "": "http://standardhealthrecord.org/oncology/TNMStage",
+The "valueObject" property specifies the entity type of the SHR object that this shortcut supports creation of. This should be the full URL of the object. For example, http://standardhealthrecord.org/oncology/TNMStage indicates that the shortcut supports creation of a TNMStage entry defined in the oncology namespace.
 
 #### valueObjectAttributes
-    "": [  {"name":"T", "attribute":"t_Stage", "isSettable":"true", "setMethod":"t_Stage", "childShortcut": "StagingTCreator"},
-                                {"name":"N", "attribute":"n_Stage", "isSettable":"true", "setMethod":"n_Stage", "childShortcut": "StagingNCreator"},
-                                {"name":"M", "attribute":"m_Stage", "isSettable":"true", "setMethod":"m_Stage", "childShortcut": "StagingMCreator"},
-                                {"name":"stage", "attribute":"stage", "isSettable":"false"} ],
+    [ {"name":"T", "attribute":"t_Stage", "isSettable":"true", "setMethod":"t_Stage", "childShortcut": "StagingTCreator"},
+      {"name":"N", "attribute":"n_Stage", "isSettable":"true", "setMethod":"n_Stage", "childShortcut": "StagingNCreator"},
+      {"name":"M", "attribute":"m_Stage", "isSettable":"true", "setMethod":"m_Stage", "childShortcut": "StagingMCreator"},
+      {"name":"stage", "attribute":"stage", "isSettable":"false"} ]
+
+
 
 #### updatePatient
     "": [{"object":"$parentValueObject", "listAttribute": "observation", "args": [ "$valueObject" ]}],
