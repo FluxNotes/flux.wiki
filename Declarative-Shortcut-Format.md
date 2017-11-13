@@ -73,13 +73,34 @@ The "valueObject" property specifies the entity type of the SHR object that this
       {"name":"M", "attribute":"m_Stage", "isSettable":"true", "setMethod":"m_Stage", "childShortcut": "StagingMCreator"},
       {"name":"stage", "attribute":"stage", "isSettable":"false"} ]
 
+The "valueObjectAttributes" property is a list of objects each describing one attribute that the creator shortcut supports. Each attribute is defined by a number of properties in the attribute descriptor object.
 
+The "name" property specifies the name of the attribute. The name is used to refer to the property elsewhere in the shortcut declarations; for example, a child shortcut may indicate that it provides the value for a specific attribute of its parent by its name.
+
+The "attribute" property indicates the name of the property on the value object that this shortcut attribute represents. When this attribute is set, it causes this property to be set on the value object.
+
+The "isSettable" property indicates whether the property is settable or not. Properties that aren't settable do not get set by a child shortcut. Instead, they get set by the other properties being set. For example, the stage attribute on the TNMStage value object gets set by the T, N, and M values being set - not by a child shortcut.
+
+The "setMethod" property indicates the setter property on the value object to use to set the value of this attribute.
+
+The "childShortcut" property indicates what child shortcut (by its id) sets this attribute on this creator. Child shortcuts are used to show what shortcuts make sense when the current shortcut is the active context.
 
 #### updatePatient
-    "": [{"object":"$parentValueObject", "listAttribute": "observation", "args": [ "$valueObject" ]}],
 
-    "updatePatient": [  {"object":"$valueObject", "method": "setAssessmentFocusReference", "args": [ "$parentValueObject"]},
+    ,
                         {"object":"patient", "method": "addEntryToPatientWithPatientFocalSubject", "args": [ "$valueObject" ]}],
+
+The "updatePatient" property provides the list of methods to call in order to update the patient based on the value object set by the this shortcut. Each element of the list can take 1 of 2 different forms.
+
+##### Form 1
+    {"object":"$parentValueObject", "listAttribute": "observation", "args": [ "$valueObject" ]}
+
+For form 1, the object
+
+##### Form 2
+    {"object":"$valueObject", "method": "setAssessmentFocusReference", "args": [ "$parentValueObject"]}
+
+For form 2, 
 
 #### isContext
     "isContext": true,
