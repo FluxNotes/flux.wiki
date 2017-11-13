@@ -37,9 +37,10 @@ Since we are starting with a patient record in document form, a document-oriente
 Flux Notes is currently using JSON, so the simplest path forward is to store data as it is sent and received, in JSON. 
 Each Entry has unique data, including dates, dosage information, and the unique shrId. There is little chance of duplicate Entries.
 
-Both MySQL and PostgreSQL support the JSON data type. PostgreSQL in particular is in use on other OHS projects.
+Both MySQL and PostgreSQL support the JSON data type and would be viable options for the Flux Notes database. 
+PostgreSQL in particular is in use on other OHS projects.
 However, because PostgreSQL isn't able to keep statistics on the values of fields in JSON columns, performance can suffer dramatically when queries are run against large numbers of documents.
-Experiments documented online (https://heap.engineering/when-to-avoid-jsonb-in-a-postgresql-schema/) show that this can be 2000 times slower than a comparable SQL query in PostgreSQL.
+Experiments documented online (https://heap.engineering/when-to-avoid-jsonb-in-a-postgresql-schema/) show that this can be 2000 times slower than a comparable SQL query in PostgreSQL 9.4. Newer versions of PostgreSQL have improved upon this.
 
 The Flux Notes code is is written in Javascript, and the chosen database must be accessible either by a Javascript client or HTTP.
 
@@ -51,10 +52,12 @@ Searching the list at https://en.wikipedia.org/wiki/Document-oriented_database w
 * RethinkDB - creating company shut down, no longer offering support, open-sourced their code
 * MongoDB - Interact with data in JSON (Stored in BSON), widely used, server-side Javascript execution possible
 * TokuMX - fork of MongoDB for write-intensive workloads, otherwise very similar to MongoDB.
-
-
 Of these, the most viable options are CouchDB and MongoDB.
-MongoDB has the larger set of third-party tools and will likely be more familiar to developers and installers of Flux Notes.
+
+MongoDB has the larger set of third-party tools and will likely be more familiar to developers and installers of Flux Notes. It does now allow joins across collections, but the aggregation framework allows only one join at a time. This requires the joins to be performed sequentially in code, which is likely to be less performant than a query planner at runtime.
+
+However, in each of the phases described above, our database design will be very simple. There will be one collection of Entries, which will contain all of the SHR Entries for all patients. The most complex query envisioned in Phase 5 which will return a list of Entries across multiple patients, and even this is contained within one collection and one type of document, the Entry. We do not anticipate using the aggregation pipeline to combine Entries.
+
 For these reasons, Flux Notes should use MongoDB as its database.
 
 Searching in MongoDB is straightforward. For example, the Phase 0 use case will require a query for all Entries associated with a given patient, identified by shrId. To search the entire document collection for all documents with that shrId, the query is: 
