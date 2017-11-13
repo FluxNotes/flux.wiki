@@ -184,16 +184,19 @@ The "knownParentContexts" property specifies any parent contexts that the curren
 The "description" property provides a description for the shortcut to be used in the slim mode.
 
 #### shortcutGroupName
-    "":"As Of Date"
+The "shortcutGroupName" property is used to group shortcuts together within the right context area of the editor. This property provides the label to show within the context area.
 
 ### Creator Child
 Creator Child shortcuts have a type of "CreatorChild". Creator child shortcuts can only exist within a parent context and never establish their own context.
 
 #### subtype
-    "subtype": "list",
+    "subtype": "list"
+
+Indicating that a creator child shortcut is a list causes the setting of the parent attribute to get the current list value, add the new item to it, and then set the current list value. If a creator child represents a list attribute of the parent, this property should be included to make sure it behaves correctly.
 
 #### parentAttribute
-    "parentAttribute": "T",
+The "parentAttribute" property indicates the name of the attribute on the parent shortcut that this shortcut sets. The attribute must be defined on the parent shortcut (either a Creator Base or Creator Intermediary) in its valueObjectAttributes.
+
 
 #### stringTriggers
 The "stringTriggers" property specifies a list of object; each specifies one string that can be used to trigger the shortcut. Each item in the list can take on one of the following forms.
@@ -209,8 +212,10 @@ This form results in a list being retrieved from the Value Set Manager. The "cat
 #### regexpTrigger
 Some shortcuts support triggers that follow a certain format instead of or in addition to being a specific string. For example, the Date Creator shortcut support specifying a date preceded by a hashtag (#12/12/2015). This property supports specifying a regular expression that triggers can match to trigger this shortcut. Regular expression triggers do not work for autocomplete and do not appear in the right context area of the editor, but they can be entered in the editor. Often they have an associated picker that can be triggered via a string trigger (e.g., #date).
 #### picker
-    "": "date-id",
-    "": { "category": "clinicalTrial", "valueSet": "clinicalTrials", "prefix": "#"},
+    "date-id",
+    { "category": "clinicalTrial", "valueSet": "clinicalTrials", "prefix": "#"}
+
+The "picker" property is used when a string trigger is specified that gets a list of possible values to pick from rather than a single value. Pickers are only used on Creator Child's. The Date Creator specifies a special picker called "date-id" that causes a date picker to display when #date is used. The clinical trial title creator picker uses the second format above to display all the clinical trials to pick from when the #title trigger is used.
 
 #### knownParentContexts
 The "knownParentContexts" property specifies any parent contexts that the current shortcut can exist within. Not all shortcuts know their parents; in those cases, the parents know their children instead. That is the case for many generic shortcuts used for multiple parent shortcuts like the DateCreator for example. If the context is "Patient" then the shortcut can be used within the patient context. In all other cases, the parent context must be the valid id of another shortcut.
