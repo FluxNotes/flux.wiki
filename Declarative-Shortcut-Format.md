@@ -134,7 +134,7 @@ Will be implemented in the future to auto-generate a form for a shortcut at runt
     "#staging #${T} #${N} #${M}"
     "#disease status is #${status} #based on #${reasons}${% relative to #reference date #${referenceDateDate}}
 
-
+The "structuredPhrase" property is used in slim mode to format the structured phrase for this creator shortcut. The structured phrase pulls together all the values specified for the child shortcuts. It is specified as a string with variables within it that filled in by the attributes of this shortcut. ${T} means to get this shortcut's value for its T attribute and replace it in the string. The other supported syntax is ${% which indicates to include all the text between it and its corresponding closing } if the ${attribute} within it has a value. In the second example above, the phrase " relative to #reference date #${referenceDateDate} will only be included in the structured phrase if the referenceDataDate attribute has a value.
 
 #### contextValueObjectEntryType
     "http://standardhealthrecord.org/oncology/BreastCancer",
@@ -149,19 +149,34 @@ The "description" property provides a description for the shortcut to be used in
 
 #### structuredPhraseDocumentation
     "": "stagingSheet.pdf"
-NOT USED YET but will be when form generation is included?
+this property is NOT USED YET but may be when form generation is included.
 
 ### Creator Intermediary
 Creator Intermediary shortcuts have a type of "CreatorIntermediary". Creator intermediary shortcuts can only exist within a parent context and also are always their own context and can therefore have other creator intermediaries or creator child shortcuts as children to them.
 
 #### name
-    "name": "as of",
+The "name" property provides a human-readable name to use for this shortcut. The string is used, for example, when the shortcut is a context and has a tab for its potential children in the context panel next to the editor.
 
 #### valueObjectAttributes
-    "": [  {"name":"date", "toParentAttribute":"asOfDateDate","childShortcut":"DateCreator"} ],
+    [ {"name":"T", "attribute":"t_Stage", "isSettable":"true", "setMethod":"t_Stage", "childShortcut": "StagingTCreator"},
+      {"name":"N", "attribute":"n_Stage", "isSettable":"true", "setMethod":"n_Stage", "childShortcut": "StagingNCreator"},
+      {"name":"M", "attribute":"m_Stage", "isSettable":"true", "setMethod":"m_Stage", "childShortcut": "StagingMCreator"},
+      {"name":"stage", "attribute":"stage", "isSettable":"false"} ]
+
+The "valueObjectAttributes" property is a list of objects each describing one attribute that the creator shortcut supports. Each attribute is defined by a number of properties in the attribute descriptor object.
+
+The "name" property specifies the name of the attribute. The name is used to refer to the property elsewhere in the shortcut declarations; for example, a child shortcut may indicate that it provides the value for a specific attribute of its parent by its name.
+
+The "attribute" property indicates the name of the property on the value object that this shortcut attribute represents. When this attribute is set, it causes this property to be set on the value object.
+
+The "isSettable" property indicates whether the property is settable or not. Properties that aren't settable do not get set by a child shortcut. Instead, they get set by the other properties being set. For example, the stage attribute on the TNMStage value object gets set by the T, N, and M values being set - not by a child shortcut.
+
+The "setMethod" property indicates the setter property on the value object to use to set the value of this attribute.
+
+The "childShortcut" property indicates what child shortcut (by its id) sets this attribute on this creator. Child shortcuts are used to show what shortcuts make sense when the current shortcut is the active context.
 
 #### parentAttribute
-    "": "asOfDate",
+The "parentAttribute" property indicates the name of the attribute on the parent shortcut that this shortcut sets. The attribute must be defined on the parent shortcut (either a Creator Base or Creator Intermediary) in its valueObjectAttributes.
 
 #### isContext
 For this shortcut to establish as a context for other shortcuts, this property must be true.
@@ -196,7 +211,6 @@ Indicating that a creator child shortcut is a list causes the setting of the par
 
 #### parentAttribute
 The "parentAttribute" property indicates the name of the attribute on the parent shortcut that this shortcut sets. The attribute must be defined on the parent shortcut (either a Creator Base or Creator Intermediary) in its valueObjectAttributes.
-
 
 #### stringTriggers
 The "stringTriggers" property specifies a list of object; each specifies one string that can be used to trigger the shortcut. Each item in the list can take on one of the following forms.
