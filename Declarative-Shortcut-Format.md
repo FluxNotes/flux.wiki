@@ -140,7 +140,7 @@ The "structuredPhrase" property is used in slim mode to format the structured ph
 #### contextValueObjectEntryType
     "http://standardhealthrecord.org/oncology/BreastCancer",
 
-This property is currently not used, but could be supported in the future to enforce that the context of this shortcut must be of the specified type.
+The value object of the parent context must be of the entry type specified by this property. This shortcut is only valid within such a parent context. If this property is not specified then the parent context's value object does not have to be of any specific type.
 
 #### knownParentContexts
 The "knownParentContexts" property specifies any parent contexts that the current shortcut can exist within. Not all shortcuts know their parents; in those cases, the parents know their children instead. That is the case for many generic shortcuts used for multiple parent shortcuts like the DateCreator for example. If the context is "Patient" then the shortcut can be used within the patient context. In all other cases, the parent context must be the valid id of another shortcut.
