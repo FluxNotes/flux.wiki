@@ -14,3 +14,5 @@
 # 5. Tests
 ## a. back-end
 ## b. UI
+# 6. Demonstration Script
+# 7. Documentation
