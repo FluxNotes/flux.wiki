@@ -18,3 +18,4 @@
 # 7. Documentation
 ## a. Approach/Format
 ## b. Setup/Technical Components used
+# 8. IE and Chrome Support
