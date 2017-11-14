@@ -11,3 +11,6 @@
 # 2. Slim Mode
 # 3. Parsing
 # 4. REST Server
+# 5. Tests
+## a. back-end
+## b. UI
