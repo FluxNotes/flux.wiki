@@ -1,6 +1,7 @@
 - [[Home]]
 - [[About Flux Notes]]
 - [[Declarative Shortcut Format]]
+- [[Estimation and Testing Considerations]]
 - [[Data Standards for Breast Cancer]]
 - [[Demo Script]]
 - [[Flux Notes Lite Demo Script]]
