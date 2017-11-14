@@ -16,3 +16,5 @@
 ## b. UI
 # 6. Demonstration Script
 # 7. Documentation
+## a. Approach/Format
+## b. Setup/Technical Components used
