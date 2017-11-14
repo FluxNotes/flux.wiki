@@ -159,20 +159,13 @@ Creator Intermediary shortcuts have a type of "CreatorIntermediary". Creator int
 The "name" property provides a human-readable name to use for this shortcut. The string is used, for example, when the shortcut is a context and has a tab for its potential children in the context panel next to the editor.
 
 #### valueObjectAttributes
-    [ {"name":"T", "attribute":"t_Stage", "isSettable":"true", "setMethod":"t_Stage", "childShortcut": "StagingTCreator"},
-      {"name":"N", "attribute":"n_Stage", "isSettable":"true", "setMethod":"n_Stage", "childShortcut": "StagingNCreator"},
-      {"name":"M", "attribute":"m_Stage", "isSettable":"true", "setMethod":"m_Stage", "childShortcut": "StagingMCreator"},
-      {"name":"stage", "attribute":"stage", "isSettable":"false"} ]
+    [ {"name":"date", "toParentAttribute":"enrollmentDateDate", "childShortcut":"DateCreator"} ]
 
 The "valueObjectAttributes" property is a list of objects each describing one attribute that the creator shortcut supports. Each attribute is defined by a number of properties in the attribute descriptor object.
 
 The "name" property specifies the name of the attribute. The name is used to refer to the property elsewhere in the shortcut declarations; for example, a child shortcut may indicate that it provides the value for a specific attribute of its parent by its name.
 
-The "attribute" property indicates the name of the property on the value object that this shortcut attribute represents. When this attribute is set, it causes this property to be set on the value object.
-
-The "isSettable" property indicates whether the property is settable or not. Properties that aren't settable do not get set by a child shortcut. Instead, they get set by the other properties being set. For example, the stage attribute on the TNMStage value object gets set by the T, N, and M values being set - not by a child shortcut.
-
-The "setMethod" property indicates the setter property on the value object to use to set the value of this attribute.
+The "toParentAttribute" property indicates the name of the property on the parent shortcut that this shortcut attribute represents. When this property is set, the value is actually set on the parent context's attribute named by this property.
 
 The "childShortcut" property indicates what child shortcut (by its id) sets this attribute on this creator. Child shortcuts are used to show what shortcuts make sense when the current shortcut is the active context.
 
