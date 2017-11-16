@@ -2,7 +2,7 @@ So that we may be more precise in our descriptions of FluxNotes' many components
 
 ![](https://github.com/standardhealth/flux/blob/timeline-summary-integration/docs/flux-ontology-2.png)
 
-1. **"Views" **are collections of one or more "panels" organized and displayed to the user based on:
+1. **"Views"** are collections of one or more "panels" organized and displayed to the user based on:
    1. The selected clinical event (e.g. pre-encounter, encounter, post-encounter, etc...)
    2. The user's role (e.g. surgical oncologist, nurse practitioner, etc...)
 2. **"Panels"** are collections of "sub-panels" or "components" grouped together by functional and/or ontological similarities. Originally many of our "panels" contained only one "component", and our original implementation blurred the line between these.  
