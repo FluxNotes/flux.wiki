@@ -16,7 +16,8 @@
 
 -   Let’s imagine we’re a clinician sitting down to record one of our notes after an encounter with a patient.
 -   In this scenario, Debra Hernandez just received a pathology report and we're writing an assessment of it. We can start the review with basic information regarding the patient. 
--   (Start typing note: @name is a @age year old @gender presenting with @condition [select Lobular carcinoma]).
+    -   (Typing note: @name is a @age year old @gender presenting with @condition [select Lobular carcinoma]).
+    -   (Speaking note: "at sign" name is a "at sign" age year old "at sign" gender presenting with "at sign" condition "open square bracket" "open square bracket" select Lobular carcinoma "close square bracket" "close square bracket" ).
 -   Structured patient information is pulled in from patient EHR, maintaining consistency and enabling template driven approaches to note generation.
 
 
@@ -40,7 +41,9 @@
 -   Filling Gaps: On the left-hand panel, we noticed that the patient staging information was missing for this current condition. Why don’t we go ahead and include that in our clinical note?
 -   Context and Ambiguity: A common problem run into when it comes to structured data capture is that of context. ‘Staging’, for example, is a value that qualifies the type of cancer someone is being treated for. To establish this context, we rely on a cascading series of contexts established within the note. 
 -   Right hand panel: In this case, we use the prior mention of patient condition to establish context for a) what data we can enter next (as we can see in the right-hand panel), and b) what those data elements refer to. At the top of this panel we can see what our current contexts are and see what structured phrases are available for insertion.
--   (Continue typing and using right hand panel, or begin using dictation mic if available: Pathology report indicates patient has #staging values #T1 #N1 and #M0, corresponding to @stage) We can use structured phrases in our clinical note to record that information, and FluxNotes will aggregate that information into our patient EHR.
+    -   (Typing: Pathology report indicates patient has #staging values #T1 #N1 and #M0, corresponding to @stage) We can use structured phrases in our clinical note to record that information, and FluxNotes will aggregate that information into our patient EHR.
+    -   (Speaking: Pathology report indicates patient has "hash sign" staging values "hash sign" T1 "hash sign" N1 and "hash sign" M0, corresponding to "at sign" stage) 
+- We can use structured phrases in our clinical note to record that information, and FluxNotes will aggregate that information into our patient EHR.
 
 
 ## Timeline: 
