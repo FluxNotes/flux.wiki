@@ -1,6 +1,6 @@
-So that we may be more precise in our descriptions of FluxNotes' many components, I propose the following ontology of visual components on a given FluxNotes Application in Patient mode: 
-
 For a current visualization of component breakdown on current mockups, see the [design pdf](https://github.com/standardhealth/flux/blob/master/designPlans/shr_fluxnotes_concept_v11.3_screens_components_v1.pdf) maintained in the project repository.
+
+So that we may be more precise in our descriptions of FluxNotes' many components, I propose the following ontology of visual components on a given FluxNotes Application in Patient mode: 
 
 1. **"Views"** are collections of one or more "panels" organized and displayed to the user based on:
    1. The selected clinical event (e.g. pre-encounter, encounter, post-encounter, etc...)
