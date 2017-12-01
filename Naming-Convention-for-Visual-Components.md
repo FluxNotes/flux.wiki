@@ -11,9 +11,9 @@ So that we may be more precise in our descriptions of FluxNotes' many components
 
 Additionally, the Targeted Data Subpanel is further divided into **"Sections"**. These "Sections" are defined in SummaryMetaData. For example, the TargetedDataSubpanel has a Summary Section, a Timeline Section, and will in the future have Sections for labs, protocols, etc.... Each Section will have a **"type"** which defines the data it expects and therefore constrains the visualizations it can take on.
 
-Furthermore, these Subsections within the TargetedDataSubpanel are implemented in the form of **"components"** called **visualizers**. Visualizers are named using: <name><type>Visualizer where:
-* <name> is a descriptive name of how the visualizer will show the data such as timeline, tabular, or narrative.
-* <type> is the exact name of the type as specified in the metadata that this visualizer can display. Some example types are NameValuePairs, Events, and List.
+Furthermore, these Subsections within the TargetedDataSubpanel are implemented in the form of **"components"** called **visualizers**. Visualizers are named using: 'name''type'Visualizer where:
+* 'name' is a descriptive name of how the visualizer will show the data such as timeline, tabular, or narrative.
+* 'type' is the exact name of the type as specified in the metadata that this visualizer can display. Some example types are NameValuePairs, Events, and List.
 
 Example visualizer names include:
 * TimelineEventsVisualizer
