@@ -10,9 +10,7 @@ Slides for Redux for people who now React to follow.
 The following tasks will need to be performed to successfully refactor Flux Notes to use Redux.
 1. * [ ] Install `redux`, and `react-redux` libraries
 2. * [ ] Reorganize and update directory structure for Redux
-3. * [ ] Refactor `src/apps/AppManager.jsx` and `src/App.jsx` into single `routes.js` file
-4. * [ ] Set up redux store
-
+3. * [ ] Set up routes, Root component, store, and root reducer
 
 ## Task Descriptions
 ### 1. Install redux, and react-redux libraries
@@ -31,23 +29,23 @@ src/
 ├── actions/
 ├── components/
 |   ├── LandingPage.js
+|   └── Root.js (create in step 3)
 ├── containers/
 |   ├── FullApp.js
 |   └── SlimApp.js
 ├── reducers/
-|   └── index.js
+|   └── index.js (create in step 3)
 ├── styles/
 |   └── app.scss
 ├── store/
 |   └── configureStore.js
 ├── utils/
 |   └── tbd.js
-├── routes.js (step 3)
+├── routes.js (create in step 3)
 └── index.js
 ```
 
-### 3. Refactor `src/apps/AppManager.jsx` and `src/App.jsx` into single `src/routes.js` file
-Redux and React Router convention is to keep route logic in a single file in `src/routes.js` to handle routing. Doing so will get rid of `React.createElement` which is deprecated in React 15.5 and will be removed in 16.
+### 3. Set up routes, Root component, store, and root reducer
 
 * [ ] Move `src/analyticsTracker/WithTracker.jsx` to `src/components/WithTracker.js`
 * [ ] Create `src/routes.js` file to handle routes (see example below)
@@ -55,7 +53,10 @@ Redux and React Router convention is to keep route logic in a single file in `sr
 * [ ] Update `src/index.js` file to use new Root component (see example below)
 * [ ] Move any props from `src/apps/AppManager.jsx` into appropriate `FullApp` or `SlimApp` container and update imports
 * [ ] Update any remaining imports and verify routing works and all tests pass
-* [ ] Delete `src/Apps.jsx` and `src/apps/AppManager.jsx` files
+* [ ] Delete `src/Apps.jsx` and `src/apps/AppManager.jsx` files (will eliminate `React.createElement` which is deprecated in React 15.5 and will be removed in 16)
+* [ ] Add `redux-promise-middleware` (to handle middleware), `redux-thunk` (to handle async actions), and `redux-logger` (to handle logging) libraries
+* [ ] Implement `srcs/store/configureStore.js` (see example below - uses[Redux DevTools](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwiGkPT2kPbXAhWCc98KHfGrBVoQFggnMAA&url=https%3A%2F%2Fchrome.google.com%2Fwebstore%2Fdetail%2Fredux-devtools%2Flmhkpmbekcpmknklioeibfkpmmfibljd%3Fhl%3Den&usg=AOvVaw0nx2UHMZL6wwwf2BNRTg5T))
+* [ ] Create `src/reducers/index.js` to set up root reducer (see example below)
 
 Example `routes.js`:
 ```js
@@ -126,11 +127,6 @@ render(
 );
 ```
 
-### 4. Set up redux store
-* [ ] Add `redux-promise-middleware` (to handle middleware), `redux-thunk` (to handle async actions), and `redux-logger` (to handle logging) libraries
-* [ ] Implement `configureStore.js` (see example below)
-* [ ] Set up enhancers for [Redux DevTools](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwiGkPT2kPbXAhWCc98KHfGrBVoQFggnMAA&url=https%3A%2F%2Fchrome.google.com%2Fwebstore%2Fdetail%2Fredux-devtools%2Flmhkpmbekcpmknklioeibfkpmmfibljd%3Fhl%3Den&usg=AOvVaw0nx2UHMZL6wwwf2BNRTg5T) (see example below)
-
 Example `src/store/configureStore.js`:
 ```js
 import { createStore, applyMiddleware, compose } from 'redux';
@@ -151,4 +147,17 @@ export default function configureStore(initialState) {
 
   return store;
 }
+```
+
+Example `src/reducers/index.js`:
+```js
+import { combineReducers } from 'redux';
+import { routerReducer } from 'react-router-redux';
+
+const rootReducer = combineReducers({
+  routing: routerReducer
+  // additional reducers added here
+});
+
+export default rootReducer;
 ```
