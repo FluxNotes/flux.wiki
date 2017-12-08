@@ -7,7 +7,7 @@ The purpose of this guide is to create a living document for conversion of Flux 
 Slides for Redux for people who know React to follow.
 
 ## Questions/Inconsistencies to Consider:
-* What to do with all the data models and classes - they do not belong in the frontend, move to `/api`?
+* What to do with all the data models and classes - should we convert them to prop types?
 * What to do with `lib` files - should they be separated or included in the app?
 
 ## Tasks
