@@ -6,6 +6,10 @@ The purpose of this guide is to create a living document for conversion of Flux 
 ## Redux Slides
 Slides for Redux for people who know React to follow.
 
+## Questions/Inconsistencies to Consider:
+* What to do with all the data models and classes - they do not belong in the frontend, move to `/api`?
+* What to do with `lib` files - should they be separated or included in the app?
+
 ## Tasks
 The following tasks will need to be performed to successfully refactor Flux Notes to use Redux.
 1. * [ ] Install `redux`, and `react-redux` libraries
@@ -165,6 +169,7 @@ export default rootReducer;
 ```
 
 ### 4. Refactor `FullApp` and `SlimApp` as Redux containers
+
 For each container:
 * Step 1 - Define `mapStateToProps`, and `mapDispatchToProps` and hook up to new redux store using `connect`
 * Step 2 - Move any corresponding stylesheets into `/styles` folder and update imports
@@ -175,7 +180,19 @@ For each container:
 
 ### 5. Refactor remaining components by feature
 
-Recommend refactoring features in groups of related components.
+Recommend refactoring features in groups of related components:
+* Group 1: `LandingPage`
+* Group 2: `ContextItem`, `ContextPortal`, `ContextOptions`, `ContextTray`
+* Group 3: `DashboardViewManager`, `EncounterView`, `PostEncounterView`, `PreEncounterView`
+* Group 4: `ClinicalTrialForm`, `DataCaptureForm`, `DeceasedForm`, `FormList`, `FormSearch`, `LandingPageForm`, `ProgressionForm`, `StagingForm`, `TemplateForm`, `ToxicityForm`
+* Group 5: `DatePicker`
+* Group 6: `ReactMinimap`, `Child`
+* Group 7: `NavBar`
+* Group 8: `EditorToolbar`, `FluxNotesEditor`, `NoteAssistant`, `StructuredFieldPlugin`
+* Group 9: `NotesPanel`, `PatientControlPanel`, `SummaryPanel`
+* Group 10: `ClinicalEventSelection`, `ConditionSelection`, `DataSummaryPanel`, `NarrativeNameValuePairsVisualizer`, `SummaryHeader`, `TabularNameValuePairsVisualizer`
+* Group 11: `HoverItem`, `TimelineLegend`, `TimelinePanel`
+* Group 12: `ShortcutViewer`
 
 For each group, perform the following steps to refactor to use Redux:
 * Step 1 - Move component into `/components` folder and update imports
