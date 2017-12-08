@@ -4,7 +4,7 @@
 The purpose of this guide is to create a living document for conversion of Flux Notes from React to React+Redux.
 
 ## Redux Slides
-Slides for Redux for people who know React to follow.
+[Redux Training Slides](https://communityshare.mitre.org/sites/SHRO/Shared%20Documents/04%20-%20Flux%20Notes/20171208-redux-training.pptx?d=w8a89a973135c47f9aeeecd679f798181)
 
 ## Questions/Inconsistencies to Consider:
 * What to do with all the data models and classes - should we convert them to prop types?
