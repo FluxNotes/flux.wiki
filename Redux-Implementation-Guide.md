@@ -11,6 +11,8 @@ The following tasks will need to be performed to successfully refactor Flux Note
 1. * [ ] Install `redux`, and `react-redux` libraries
 2. * [ ] Reorganize and update directory structure for Redux
 3. * [ ] Set up routes, Root component, store, and root reducer
+4. * [ ] Refactor `FullApp` and `SlimApp` as Redux containers
+5. * [ ] Refactor remaining app files by feature
 
 ## Task Descriptions
 ### 1. Install redux, and react-redux libraries
@@ -55,7 +57,7 @@ src/
 * [ ] Update any remaining imports and verify routing works and all tests pass
 * [ ] Delete `src/Apps.jsx` and `src/apps/AppManager.jsx` files (will eliminate `React.createElement` which is deprecated in React 15.5 and will be removed in 16)
 * [ ] Add `redux-promise-middleware` (to handle middleware), `redux-thunk` (to handle async actions), and `redux-logger` (to handle logging) libraries
-* [ ] Implement `srcs/store/configureStore.js` (see example below - uses[Redux DevTools](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwiGkPT2kPbXAhWCc98KHfGrBVoQFggnMAA&url=https%3A%2F%2Fchrome.google.com%2Fwebstore%2Fdetail%2Fredux-devtools%2Flmhkpmbekcpmknklioeibfkpmmfibljd%3Fhl%3Den&usg=AOvVaw0nx2UHMZL6wwwf2BNRTg5T))
+* [ ] Implement `srcs/store/configureStore.js` (see example below - uses [Redux DevTools](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwiGkPT2kPbXAhWCc98KHfGrBVoQFggnMAA&url=https%3A%2F%2Fchrome.google.com%2Fwebstore%2Fdetail%2Fredux-devtools%2Flmhkpmbekcpmknklioeibfkpmmfibljd%3Fhl%3Den&usg=AOvVaw0nx2UHMZL6wwwf2BNRTg5T))
 * [ ] Create `src/reducers/index.js` to set up root reducer (see example below)
 
 Example `routes.js`:
@@ -161,3 +163,24 @@ const rootReducer = combineReducers({
 
 export default rootReducer;
 ```
+
+### 4. Refactor `FullApp` and `SlimApp` as Redux containers
+For each container:
+* Step 1 - Define `mapStateToProps`, and `mapDispatchToProps` and hook up to new redux store using `connect`
+* Step 2 - Move any corresponding stylesheets into `/styles` folder and update imports
+* Step 3 - Move any corresponding utils in `/utils` folder and update imports\
+* Step 4 - Move any pieces of state that aren't component-specific to the redux store and pass in
+* Step 5 - Move any functions that aren't component-specific to the `/utils` folder and import
+* Step 6 - Refactor any data flow logic to be an action and pass in
+
+### 5. Refactor remaining components by feature
+
+Recommend refactoring features in groups of related components.
+
+For each group, perform the following steps to refactor to use Redux:
+* Step 1 - Move component into `/components` folder and update imports
+* Step 2 - Move any corresponding stylesheets into `/styles` folder and update imports
+* Step 3 - Move any corresponding utils in `/utils` folder and update imports
+* Step 4 - Move any pieces of state that aren't component-specific to the redux store and pass in
+* Step 5 - Move any functions that aren't component-specific to the `/utils` folder and import
+* Step 6 - Refactor any data flow logic to be an action and pass in
