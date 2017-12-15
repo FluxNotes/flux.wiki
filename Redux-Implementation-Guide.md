@@ -189,7 +189,7 @@ Recommend refactoring features in groups of related components:
 * Group 4: `PatientControlPanel`, `SummaryHeader`
 * Group 5: `PreEncounterView`, `PostEncounterView`, `EncounterView`
 * Group 6: `NotesPanel`
-* Group 7: `FluxNotesEditor`, `ContextPortal`, `ContextItem, `EditorToolbar`, `StructuredFieldPlugin`
+* Group 7: `FluxNotesEditor`, `ContextPortal`, `ContextItem`, `EditorToolbar`, `StructuredFieldPlugin`
 * Group 8: `NoteAssistant`, `ContextTray`, `TemplateForm`, `ContextOptions`
 * Group 9: `TargetedDataPanel`
 * Group 10: `TargetedDataSubpanel`
