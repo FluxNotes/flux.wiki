@@ -18,7 +18,7 @@ The following tasks will need to be performed to successfully refactor Flux Note
 2. * [ ] Reorganize and update directory structure for Redux
 3. * [ ] Set up routes, Root component, store, and root reducer
 4. * [ ] Refactor `FullApp` and `SlimApp` as Redux containers
-5. * [ ] Refactor remaining app files by feature
+5. * [ ] Refactor remaining app files by recommended group below
 
 ## Task Descriptions
 ### 1. Install redux, and react-redux libraries
