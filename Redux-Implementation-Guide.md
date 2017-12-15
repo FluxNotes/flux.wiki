@@ -184,17 +184,19 @@ For each container:
 
 Recommend refactoring features in groups of related components:
 * Group 1: `LandingPage`
-* Group 2: `ContextItem`, `ContextPortal`, `ContextOptions`, `ContextTray`
-* Group 3: `DashboardViewManager`, `EncounterView`, `PostEncounterView`, `PreEncounterView`
-* Group 4: `ClinicalTrialForm`, `DataCaptureForm`, `DeceasedForm`, `FormList`, `FormSearch`, `LandingPageForm`, `ProgressionForm`, `StagingForm`, `TemplateForm`, `ToxicityForm`
-* Group 5: `DatePicker`
-* Group 6: `ReactMinimap`, `Child`
-* Group 7: `NavBar`
-* Group 8: `EditorToolbar`, `FluxNotesEditor`, `NoteAssistant`, `StructuredFieldPlugin`
-* Group 9: `NotesPanel`, `PatientControlPanel`, `SummaryPanel`
-* Group 10: `ClinicalEventSelection`, `ConditionSelection`, `DataSummaryPanel`, `NarrativeNameValuePairsVisualizer`, `SummaryHeader`, `TabularNameValuePairsVisualizer`
-* Group 11: `HoverItem`, `TimelineLegend`, `TimelinePanel`
-* Group 12: `ShortcutViewer`
+* Group 2: `NavBar`, `FormList`, `ShortcutViewer`, `LandingPageForm`
+* Group 3: `DashboardViewManager`
+* Group 4: `PatientControlPanel`, `SummaryHeader`
+* Group 5: `PreEncounterView`, `PostEncounterView`, `EncounterView`
+* Group 6: `NotesPanel`
+* Group 7: `FluxNotesEditor`, `ContextPortal`, `ContextItem, `EditorToolbar`, `StructuredFieldPlugin`
+* Group 8: `NoteAssistant`, `ContextTray`, `TemplateForm`, `ContextOptions`
+* Group 9: `TargetedDataPanel`
+* Group 10: `TargetedDataSubpanel`
+* Group 11: `TabularNameValuePairsVisualizer`, `NarrativeNameValuePairsVisualizer`
+* Group 12: `TimelineEventsVisualizer`, `TimelineLegend`, `HoverItem`, `Item`
+* Group 13: `TargetedDataControl`, `ConditionSelection`, `ClinicalEventSelection`
+* Group 14: `Minimap`, `SlateSuggestionsDist` (lib)
 
 For each group, perform the following steps to refactor to use Redux:
 * Step 1 - Move component into `/components` folder and update imports
@@ -203,3 +205,13 @@ For each group, perform the following steps to refactor to use Redux:
 * Step 4 - Move any pieces of state that aren't component-specific to the redux store and pass in
 * Step 5 - Move any functions that aren't component-specific to the `/utils` folder and import
 * Step 6 - Refactor any data flow logic to be an action and pass in
+
+Recommend evaluating use of the following components which don't appear in the redux architecture:
+* `ClinicalTrialForm` (used in `Shortcuts.json`)
+* `DataCaptureForm` (not used)
+* `DeceasedForm` (used in `Shortcuts.json`)
+* `FormSearch` (not used)
+* `ProgressionForm` (used in `Shortcuts.json`)
+* `StagingForm` (used in `Shortcuts.json`)
+* `ToxicityForm` (used in `Shortcuts.json`)
+* `DatePicker` (used in `ClinicalTrialForm`, `DeceasedForm`, and `ProgressionForm` in this list)
