@@ -15,7 +15,7 @@ In addition, a no-patient version of the above concept has been created for situ
 ## Technologies Used:
 
 * [React.js](https://facebook.github.io/react/), our library of choice for building our UI
-* [Redux](https://redux.js.org/), our library for managing our predictable state container for React.
+* [Redux](https://redux.js.org/), our library for managing our predictable state container in React
 * [Material UI](http://www.material-ui.com/#/), for pre-made UI components
 * [React-FlexBox-Grid](https://roylee0704.github.io/react-flexbox-grid/), for flex-box driven bootstrap-style grids
 * [Slate.js](https://github.com/ianstormtaylor/slate), version 0.20.2 and below, our library of choice for an interactive editor
