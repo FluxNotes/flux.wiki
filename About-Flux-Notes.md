@@ -27,4 +27,8 @@ In addition, a no-patient version of the above concept has been created for situ
 * [enzyme (currently 2.x)](https://github.com/airbnb/enzyme/tree/master/docs/api) & required subsidiary libraries, for react-behavior driven testing:
   * enzyme-adapter-react-15
   * react-test-renderer
-* [shr_rest_client](https://www.npmjs.com/package/shr_rest_client) module is used. This module is the generated javascript client implementation of our Swagger API that is used to make REST API calls.
+* [shr_rest_client](https://www.npmjs.com/package/shr_rest_client) module is used. This module is the generated javascript client implementation of our Swagger API that is used to make REST API calls
+* [d3-scale](https://github.com/d3/d3-scale) module is used for scaling quantitative values in one domain to values in another (e.g. blood pressure values --> y coordinates on a graph) 
+* [d3-array](https://github.com/d3/d3-array), provides convenient API for common analytic operations on arrays, for use in: Statistics, searching through arrays, transformations on arrays, building histograms, and determining histogram thresholds
+* [d3-time](https://github.com/d3/d3-time), implements a convenient API for calendar math on top of ECMAScript Date
+* [recharts](http://recharts.org/#/en-US/api), a charting library built on React components
