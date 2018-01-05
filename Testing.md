@@ -32,6 +32,7 @@ Make sure unit testing is done with browser console open and resolve any warning
 #### Debugging UI Test While Writing It
 To run just a single UI test when you run UI tests, add ".only" after the test keyword to begin the test. For example:
 
+```
 test.only('Clicking event buttons selects corresponding event', async t => {
     const clinicalEventSelector = Selector('.clinical-event-select');
 
@@ -40,6 +41,7 @@ test.only('Clicking event buttons selects corresponding event', async t => {
         .expect(await clinicalEventSelector.textContent)
         .eql('Post-encounter');
     ...
+```
 
 By doing this, when you run the ui tests, just this test will run.
 
