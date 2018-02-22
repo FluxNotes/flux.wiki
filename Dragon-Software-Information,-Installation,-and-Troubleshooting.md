@@ -32,6 +32,6 @@ Chrome extensions seem to auto-update, which can result in Dragon's input mechan
 - Chrome Extension/v15.0.0.58 with Dragon/v13.00.000.071
 
 ### Solution: Find archived extension, uninstall old version, install recently downloaded.
-- *Finding archived extension*:
-- *Uninstall old version*:
-- *Install recently downloaded*:
+- *Finding archived extension*: Users can find archived versions of Dragon extensions on [crx.dam.io at this link](https://crx.dam.io/ext/ddaloccgjfibfpkalenodgehlhkgoahe.html). As of 2/22/2018 we know that v15.0.0.58 of the Chrome extension is compatible with v13.00.000.071 of Dragon. That file will download a '.zip' file, but it is actually a '.crx' file, a chrome extension. You need to rename the file accordingly.
+- *Uninstall old version*: Visit (chrome://extensions)[chrome://extensions] in your Chrome browser to see a list of the extensions downloaded on the Google user account. Delete any older versions of Dragon Web Extension.
+- *Install recently downloaded*: You can drag and drop the renamed file (e.g. '15.0.0.58.crx') into the list of Chrome extensions referenced in the above bullet. If this doesn't work, feel free to lodge an issue on our [GitHub page here](https://github.com/standardhealth/flux/issues) or reach out to developers directly.
