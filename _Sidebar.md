@@ -6,6 +6,7 @@
 - [[Demo Script]]
 - [[Deployment Plan - Lite Mode]]
 - [[Developer Definition of Done]]
+- [[Dragon Software Information and Troubleshooting]]
 - [[Estimation and Testing Considerations]]
 - [[Flux Notes Lite Demo Script]]
 - [[How To Create New Shortcuts]]
