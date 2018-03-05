@@ -13,6 +13,7 @@
 - [[Interaction Between REACT.js Components in Flux]]
 - [[Minimap Evaluation]]
 - [[Naming Convention for Visual Components]]
+- [[Profiling and Performance]]
 - [[Redux Implementation Guide]]
 - [[Shorthand Context Problem]]
 - [[Style Guide]]
