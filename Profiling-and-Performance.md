@@ -10,7 +10,7 @@ Chrome’s browser performance tools are oft cited in the literature (read: medi
 8. Hit stop when done.
 9. Wait for the results of your profiling to load. 
 10. Select the “User-Timing” section in the activity breakdown below the timelines view of application activity. N.B. this will only be available if the `?react_perf` query is added to the end of the url. 
-11. Investigate what functions and Components are responsible for the majority of event operation timing. 
+11. Investigate what functions and Components are responsible for the majority of application runtime. 
 
 
 ## v1: 03/01/2018
