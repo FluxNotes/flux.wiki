@@ -1,7 +1,7 @@
 Chrome’s browser performance tools are oft cited in the literature (read: medium articles and blog posts) as a main choice for profiling react projects to determine performance bottlenecks. To perform this profiling in your Chrome browser, follow these steps. 
 
 1. Build our application in a development environment. For FluxNotes, this can be done by running the application with `yarn start`.
-2. Visit the FullApp webpage in your browser, but append the `?react_perf` query to the end of the url. Using the default configuration of our development build, this would mean visiting `http://localhost:3000/patient?react_perf`. 
+2. Visit the FullApp webpage in your browser, but append the `?react_perf` query to the end of the url. Using the default configuration of our development build, this would mean visiting `http://localhost:3000/demo1?react_perf`. 
 3. Open ‘Developer Tools’ in your browser by right clicking anywhere and selecting “Inspect”, by going to browser settings menu in the top-right hand corner of the browser, selecting “More tools”, selecting “Developer Tools”, or typing Ctrl + Shift + I.
 4. It is recommended that you change the “Dock Side” settings of the dev-tools panel by clicking the three dots in the upper-right hand corner of the dev-tools panel, and selecting the “Undock to separate window” option.
 5. Select the “Performance” tab at the top of the dev-tools window panel.
