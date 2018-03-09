@@ -55,10 +55,10 @@ src/
 
 ### 3. Set up routes, Root component, store, and root reducer
 
-* [ ] Move `src/analyticsTracker/WithTracker.jsx` to `src/components/WithTracker.js`
-* [ ] Create `src/routes.js` file to handle routes (see example below)
-* [ ] Create `src/components/Root.js` file to use new routes file (see example below)
-* [ ] Update `src/index.js` file to use new Root component (see example below)
+* [x] Move `src/analyticsTracker/WithTracker.jsx` to `src/components/WithTracker.js`
+* [x] Create `src/routes.js` file to handle routes (see example below)
+* [x] Create `src/components/Root.js` file to use new routes file (see example below)
+* [x] Update `src/index.js` file to use new Root component (see example below)
 * [ ] Move any props from `src/apps/AppManager.jsx` into appropriate `FullApp` or `SlimApp` container and update imports
 * [ ] Update any remaining imports and verify routing works and all tests pass
 * [ ] Delete `src/Apps.jsx` and `src/apps/AppManager.jsx` files (will eliminate `React.createElement` which is deprecated in React 15.5 and will be removed in 16)
