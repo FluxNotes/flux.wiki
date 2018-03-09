@@ -14,8 +14,8 @@ The purpose of this guide is to create a living document for conversion of Flux 
 
 ## Tasks
 The following tasks will need to be performed to successfully refactor Flux Notes to use Redux.
-1. * [ ] Install `redux`, and `react-redux` libraries
-2. * [ ] Reorganize and update directory structure for Redux
+1. * [x] Install `redux`, and `react-redux` libraries
+2. * [x] Reorganize and update directory structure for Redux
 3. * [ ] Set up routes, Root component, store, and root reducer
 4. * [ ] Refactor `FullApp` and `SlimApp` as Redux containers
 5. * [ ] Refactor remaining app files by recommended group below
@@ -27,10 +27,10 @@ The following tasks will need to be performed to successfully refactor Flux Note
 ### 2. Reorganize and update directory structure for Redux
 Since Redux is just a data store library, it has no direct opinion on how your project should be structured. However, most Redux developers tend to the following pattern.
 
-* [ ] Create the following folders under `src/`: `actions`, `components`, `containers`, `reducers`, `styles`, `store`, and `utils`
-* [ ] Move `src/apps/LandingPage.jsx` to `src/components/LandingPage.js` and update imports
-* [ ] Move `src/apps/FullApp.jsx` to `src/containers/FullApp.js` and update imports
-* [ ] Move `src/apps/SlimApp.jsx` to `src/containers/SlimApp.js` and update imports
+* [x] Create the following folders under `src/`: `actions`, `components`, `containers`, `reducers`, `styles`, `store`, and `utils`
+* [x] Move `src/apps/LandingPage.jsx` to `src/components/LandingPage.js` and update imports
+* [x] Move `src/apps/FullApp.jsx` to `src/containers/FullApp.js` and update imports
+* [x] Move `src/apps/SlimApp.jsx` to `src/containers/SlimApp.js` and update imports
 
 ```
 src/
