@@ -16,7 +16,7 @@ The purpose of this guide is to create a living document for conversion of Flux 
 The following tasks will need to be performed to successfully refactor Flux Notes to use Redux.
 1. * [x] Install `redux`, and `react-redux` libraries
 2. * [x] Reorganize and update directory structure for Redux
-3. * [ ] Set up routes, Root component, store, and root reducer
+3. * [x] Set up routes, Root component, store, and root reducer
 4. * [ ] Refactor `FullApp` and `SlimApp` as Redux containers
 5. * [ ] Refactor remaining app files by recommended group below
 
@@ -59,9 +59,9 @@ src/
 * [x] Create `src/routes.js` file to handle routes (see example below)
 * [x] Create `src/components/Root.js` file to use new routes file (see example below)
 * [x] Update `src/index.js` file to use new Root component (see example below)
-* [ ] Move any props from `src/apps/AppManager.jsx` into appropriate `FullApp` or `SlimApp` container and update imports
-* [ ] Update any remaining imports and verify routing works and all tests pass
-* [ ] Delete `src/Apps.jsx` and `src/apps/AppManager.jsx` files (will eliminate `React.createElement` which is deprecated in React 15.5 and will be removed in 16)
+* [x] Move any props from `src/apps/AppManager.jsx` into appropriate `FullApp` or `SlimApp` container and update imports
+* [x] Update any remaining imports and verify routing works and all tests pass
+* [x] Delete `src/Apps.jsx` and `src/routes.js` files
 * [x] Add `redux-promise-middleware` (to handle middleware), `redux-thunk` (to handle async actions), and `redux-logger` (to handle logging) libraries
 * [x] Implement `src/store/configureStore.js` (see example below - uses [Redux DevTools](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwiGkPT2kPbXAhWCc98KHfGrBVoQFggnMAA&url=https%3A%2F%2Fchrome.google.com%2Fwebstore%2Fdetail%2Fredux-devtools%2Flmhkpmbekcpmknklioeibfkpmmfibljd%3Fhl%3Den&usg=AOvVaw0nx2UHMZL6wwwf2BNRTg5T))
 * [x] Create `src/reducers/index.js` to set up root reducer (see example below)
