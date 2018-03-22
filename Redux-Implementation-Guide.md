@@ -57,7 +57,6 @@ src/
 
 * [x] Move `src/analyticsTracker/WithTracker.jsx` to `src/components/WithTracker.js`
 * [x] Create `src/routes.js` file to handle routes (see example below)
-* [x] Create `src/components/Root.js` file to use new routes file (see example below)
 * [x] Update `src/index.js` file to use new Root component (see example below)
 * [x] Move any props from `src/apps/AppManager.jsx` into appropriate `FullApp` or `SlimApp` container and update imports
 * [x] Update any remaining imports and verify routing works and all tests pass
@@ -84,35 +83,6 @@ export default (
     <Route path="/patina" component={WithTracker(SlimApp)} />
   </Route>
 );
-```
-
-Example `src/components/Root.js`:
-```js
-import React from 'react';
-import PropTypes from 'prop-types';
-import { Provider } from 'react-redux';
-import routes from '../routes';
-import { Router, browserHistory } from 'react-router';
-
-const Root = (props) => {
-  const { store } = props;
-
-  return (
-    <Provider store={store} className="root">
-      <div>
-        <Router history={browserHistory} routes={routes} />
-      </div>
-    </Provider>
-  );
-};
-
-Root.propTypes = {
-  store: PropTypes.object.isRequired
-};
-
-Root.displayName = 'Root';
-
-export default Root;
 ```
 
 Example `srcs/index.js`:
