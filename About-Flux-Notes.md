@@ -33,3 +33,4 @@ In addition, a no-patient version of the above concept has been created for situ
 * [d3-array](https://github.com/d3/d3-array), provides convenient API for common analytic operations on arrays, for use in: Statistics, searching through arrays, transformations on arrays, building histograms, and determining histogram thresholds
 * [d3-time](https://github.com/d3/d3-time), implements a convenient API for calendar math on top of ECMAScript Date
 * [recharts](http://recharts.org/#/en-US/api), a charting library built on React components
+* [Downshift](https://github.com/paypal/downshift), a library defining primitives to build simple, flexible, WAI-ARIA compliant React autocomplete/dropdown/select/combobox components.
