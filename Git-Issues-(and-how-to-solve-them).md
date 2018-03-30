@@ -1,3 +1,7 @@
+**Debugging git issues**
+* The following can be used around any git command
+GIT_TRACE=1 GIT_CURL_VERBOSE=1 git pull --verbose
+
 **Keep getting prompts for username and password (or access denied**
 * Make sure ssh key is on github
 * Make sure your version of git is up to date
