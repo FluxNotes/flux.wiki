@@ -10,8 +10,8 @@ GIT_TRACE=1 GIT_CURL_VERBOSE=1 git pull --verbose
 * Make sure your proxy is set up correctly
 * In a console set up git proxy by typing:
 
-git config --global http.proxy <company proxy>
-git config --global https.proxy <company proxy>
+`git config --global http.proxy <company proxy>`
+`git config --global https.proxy <company proxy>`
 
 *Set system variables
 
