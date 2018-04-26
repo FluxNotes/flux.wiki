@@ -145,10 +145,9 @@ export default rootReducer;
 For each container:
 * Step 1 - Define `mapStateToProps`, and `mapDispatchToProps` and hook up to new redux store using `connect`
 * Step 2 - Move any corresponding stylesheets into `/styles` folder and update imports
-* Step 3 - Move any corresponding utils in `/utils` folder and update imports\
-* Step 4 - Move any pieces of state that aren't component-specific to the redux store and pass in
-* Step 5 - Move any functions that aren't component-specific to the `/utils` folder and import
-* Step 6 - Refactor any data flow logic to be an action and pass in
+* Step 3 - Move any pieces of state that aren't component-specific to the redux store and pass in
+* Step 4 - Move any functions that aren't component-specific to the `/utils` folder and import
+* Step 5 - Refactor any data flow logic to be an action and pass in
 
 ### 5. Refactor remaining components by feature
 
