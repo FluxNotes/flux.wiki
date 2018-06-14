@@ -49,6 +49,9 @@ In form 4, the "object" property has a value of "parent" to get the value of a p
 #### isContext
 For this shortcut to establish as a context for other shortcuts, this property must be true.
 
+#### isGlobalContext
+If this property is set to true (default is false if not specified), isContext must also be true and then this shortcut will establish a global context that lasts from when it's started until the end of the note. Ending the paragraph where it's added will not end the context like non-global contexts.
+
 #### stringTriggers
 The "stringTriggers" property specifies a list of object; each specifies one string that can be used to trigger the shortcut. Each item in the list can take on one of the following forms.
 
