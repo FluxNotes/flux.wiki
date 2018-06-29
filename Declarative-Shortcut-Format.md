@@ -73,7 +73,12 @@ If this property is specified with a true value, the shortcut will not be includ
 The "parentAttribute" property indicates the name of the attribute on the parent shortcut that this shortcut sets. The attribute must be defined on the parent shortcut (either a Creator Base or Creator Intermediary) in its valueObjectAttributes.
 
 #### createObjectForParsing
-The "createObjectForParsing" property 
+The "createObjectForParsing" property is specific for the note parser and specifies the object that is needed for the note parser to parse the shortcut in a note. @active medication is an example of a shortcut that uses this property. It requires a patient object in order to be able to create an active medication. A lookup is performed on the patient to grab the list of active medications associated with the patient. The "createObjectForParsing" property has the following form:
+
+##### Form 
+    "createObjectForParsing": {"object": "patient", "method": "createActiveMedication", "args": ["$selectedValue"]}
+
+The "object" property is the object needed for the shortcut and in this case is "patient". The method is invoked on the object. The argument is $selectedValue to pass the shortcut's selected value.
 
 ### Creator Base
 Creator Base shortcuts have a type of "CreatorBase". Creator base shortcuts don't have parents other than the patient and typically establish their own context as well.
