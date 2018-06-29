@@ -69,6 +69,11 @@ The "knownParentContexts" property specifies any parent contexts that the curren
 #### disabled
 If this property is specified with a true value, the shortcut will not be included in any FullApp instances. If left out, shortcut is not disabled and can appear in any FullApp instances.
 
+#### parentAttribute
+The "parentAttribute" property indicates the name of the attribute on the parent shortcut that this shortcut sets. The attribute must be defined on the parent shortcut (either a Creator Base or Creator Intermediary) in its valueObjectAttributes.
+
+#### createObjectForParsing
+The "createObjectForParsing" property 
 
 ### Creator Base
 Creator Base shortcuts have a type of "CreatorBase". Creator base shortcuts don't have parents other than the patient and typically establish their own context as well.
