@@ -9,6 +9,12 @@ In addition, a no-patient version of the above concept has been created for situ
 * Check out the master branch (or the branch you want to work in)
 * In a terminal navigate into the flux folder (stay at the project root)
 * Enter 'yarn install'
+If you get the following error doing 'yarn install':
+```error An unexpected error occurred: "https://registry.yarnpkg.com/babel-register/-/b
+abel-register-6.26.0.tgz: unable to get local issuer certificate".```
+You need to update yarn configurations by entering the following commands:
+``` yarn config set strict-ssl false```
+
 * Enter 'yarn start' to launch the development web server and open a browser to view the application
 * To view patient mode, append patient to the end of the default url (result url would be http://localhost:3000/#/patient)
 
