@@ -10,7 +10,7 @@ In addition, a no-patient version of the above concept has been created for situ
 * In a terminal navigate into the flux folder (stay at the project root)
 * Enter 'yarn install'
 If you get the following error doing 'yarn install':
-```error An unexpected error occurred: "https://registry.yarnpkg.com/babel-register/-/b
+```error An unexpected error occurred: "https://registry.yarnpkg.com/babel-register/-/b```
 abel-register-6.26.0.tgz: unable to get local issuer certificate".```
 You need to update yarn configurations by entering the following commands:
 ``` yarn config set strict-ssl false```
