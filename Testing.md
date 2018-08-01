@@ -18,6 +18,10 @@ This command will determine your machine's OS and run all possible tests. When i
 
 - *Using Git Bash on Windows?* It may look like the test aren't running on your machine. Hit enter a second time after running your yarn test command. The specifics of why this happens are still unknown, but this should help when running your tests.
 
+- *Getting a `node\r: No such file or directory` error when running tests on Mac?* You may need to change a file in one of the dependencies to Unix line endings. From the top-level `flux` directory, navigate to `node_modules/run-script-os`. Open the `index.js` file in `vim` using `vim index.js`. From there, enter the command `:set ff=unix`. Exit and save your changes (using `:wq!`). Then, navigate back to the parent directory and run the tests again. It should (hopefully) work.
+
+ 
+
 
 ### Writing Tests 
 
