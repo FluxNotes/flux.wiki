@@ -46,3 +46,4 @@ You need to update yarn configurations by entering the following commands:
 * [d3-time](https://github.com/d3/d3-time), implements a convenient API for calendar math on top of ECMAScript Date
 * [recharts](http://recharts.org/#/en-US/api), a charting library built on React components
 * [AutoSuggest](http://react-autosuggest.js.org), a library defining primitives to build simple, flexible, WAI-ARIA compliant React autocomplete components.
+* [fhirclient](https://github.com/smart-on-fhir/client-js), a library that allows handling of user authorization and support API operations against FHIR.
