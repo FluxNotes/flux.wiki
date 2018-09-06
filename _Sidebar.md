@@ -13,7 +13,7 @@
 - [[Interaction Between REACT.js Components in Flux]]
 - [[Minimap Evaluation]]
 - [[Naming Convention for Visual Components]]
-- [[NLP-Server Provisioning and Troubleshooting]]
+- [[NLP Server - Provisioning and Troubleshooting]]
 - [[Profiling and Performance]]
 - [[Redux Implementation Guide]]
 - [[Shorthand Context Problem]]
