@@ -233,8 +233,12 @@ We've defined a single start-up script for running the python processes that wil
 
    ``` 
    #!/bin/sh
-   nohup python2.7 /path/to/fluxnotes_nlp_ensemble/bin/run_jcarafe_server.py AR_MODEL &
-   nohup python2.7 /path/to/fluxnotes_nlp_ensemble/bin/run_server.py --globally_visible --mine_engines_for_spelling_vocab --no_processor_threading &
+   # Ensures that any nohup.out files exist in the same dir as your config and your scripts
+   cd  /home/dphelan/parent/of/fluxnotes_nlp_ensemble-and-config
+   # Run the jCarafe server first
+   nohup python2.7 /home/dphelan/nlp/fluxnotes_nlp_ensemble/bin/run_jcarafe_server.py AR_MODEL &
+   # jCarafe needs to be running before the web server; sleep for a few seconds and then run
+   sleep 15 && nohup python2.7 /path/to/fluxnotes_nlp_ensemble/bin/run_server.py --globally_visible --no_processor_threading &
    ```
 
 And voila! Running that script will now trigger the launch of both the jCarafe server and the web server. To run the script from the command line: 
@@ -290,6 +294,8 @@ We've defined a single kill script for prematurely ending the python and java pr
    # Two steps: kill python2.7 processes, and kill jCarafe Java server
    ps -ef | grep python2.7 | grep -v grep | awk '{print $2}' | xargs kill
    ps -ef | grep  org.mitre.jcarafe.server | grep -v grep | awk '{print $2}' | xargs kill
+   # Make a backup of the current nohup output file
+   mkdir -p backup; mv nohup.out backup/nohup-`date +%Y-%m-%d_%H-%M-%S`.out
    ```
 
 And voila! Running that script will now end both the jCarafe server and the web server. To run the script from the command line: 
