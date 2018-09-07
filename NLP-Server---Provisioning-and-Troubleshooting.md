@@ -267,6 +267,36 @@ To reboot the system, you can run
 sudo reboot
 ```
 
+### Kill Script:
+
+We've defined a single kill script for prematurely ending the python and java processes. Don't create this file in the `fluxnotes_nlp_ensemble` dir, otherwise Git will try and track it. Follow these steps to create an equivalent file: 
+
+1. Create a .sh file:
+
+   ``` 
+   touch kill-nlp.sh
+   ```
+
+2. Change the file so that it is executable: 
+
+   ``` 
+   chmod +x kill-nlp.sh
+   ```
+
+3. Edit the file to contain the following script:
+
+   ``` 
+   #!bin/sh
+   # Two steps: kill python2.7 processes, and kill jCarafe Java server
+   ps -ef | grep python2.7 | grep -v grep | awk '{print $2}' | xargs kill
+   ps -ef | grep  org.mitre.jcarafe.server | grep -v grep | awk '{print $2}' | xargs kill
+   ```
+
+And voila! Running that script will now end both the jCarafe server and the web server. To run the script from the command line: 
+
+``` 
+./kill-nlp.sh
+```
 
 
 ### Troubleshooting: Manual Service Startup
@@ -274,7 +304,7 @@ sudo reboot
 If for some reason things go wrong with the manual start up you can run `nlp-start-up.sh` manually by navigating to its parent directory and running:
 
 ```
-# navigate to the dir that contains nlp-start-up.sh
+# navigate to the `dir` that contains nlp-start-up.sh
 cd /path/to/dir
 ./nlp-start-up.sh
 ```
@@ -283,27 +313,10 @@ cd /path/to/dir
 
 ### Troubleshooting: Manual Service Shutdown
 
-The following will manually shutdown the python services.
-
-1. Find the ID's of the python processes using `ps`: 
-
-   ``` 
-   ps -ef | grep python2.7
-   ```
-
-   This will produce a table of data containing rows like this, containing process ID numbers : 
-
-   ``` 
-   user    PID   .....    python2.7 /path/to/fluxnotes_nlp_ensemble/bin/run_jcarafe_server.py AR_MODEL
-   ...
-   ```
-
-2. Using the `PIDs` from above, kill all python2.7 processes associated with the server.
-
-   ``` 
-   # for each PID in the above table
-   kill -9 PID
-   ```
-
-   
+Run the kill script mentioned above to manually kill the servers by doing the following: 
+```
+# navigate to the `dir` that contains kill-nlp.sh
+cd /path/to/dir
+./kill-nlp.sh
+```   
 
