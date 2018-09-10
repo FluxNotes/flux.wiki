@@ -101,7 +101,7 @@ This install guide assumes a machine running Ubuntu 18.04 (run `lsb_release -a` 
     ```
 
 - Associated python packages
-  - The first part of the `fluxnotes_nlp_ensemble` documentation describes how to do this, so refer to the [original documentation](https://gitlab.mitre.org/Fluxnotes_NLP/fluxnotes_nlp_ensemble/blob/master/doc/01_SystemRequirementsAndDependencies.md) in the case of errors, but it should be enough to be in `/path/to/fluxnotes_nlp_ensemble/` directory and run the following:
+  - The first part of the `fluxnotes_nlp_ensemble` documentation describes how to do this, so refer to the [original documentation](https://gitlab.mitre.org/Fluxnotes_NLP/fluxnotes_nlp_ensemble/blob/master/doc/01_SystemRequirementsAndDependencies.md) or reach out to Dylan Phelan in the case of errors, but it should be enough to be in `/path/to/fluxnotes_nlp_ensemble/` directory and run the following:
 
     ``` 
     pip2 install -r requirements.txt
@@ -109,7 +109,7 @@ This install guide assumes a machine running Ubuntu 18.04 (run `lsb_release -a` 
 
 ### Configuring the Server
 
-Again, this is largely copied over from the original documentation, so [refer here](https://gitlab.mitre.org/Fluxnotes_NLP/fluxnotes_nlp_ensemble/blob/master/doc/02_ConfigurationAndInstallation.md) in the event of issues. I've tried to distill those instructions down into concrete instructions based on my direct experience on an Ubuntu 18.04 machine, assuming you are in the `/path/to/fluxnotes_nlp_ensemble/` directory .
+Again, this is largely copied over from the original documentation, so [refer here](https://gitlab.mitre.org/Fluxnotes_NLP/fluxnotes_nlp_ensemble/blob/master/doc/02_ConfigurationAndInstallation.md) in the event of issues or reach out to Dylan Phelan. I've tried to distill those instructions down into concrete instructions based on my direct experience on an Ubuntu 18.04 machine, assuming you are in the `/path/to/fluxnotes_nlp_ensemble/` directory .
 
 0. All this assumes that you've ssh'd on to the VM: 
 
