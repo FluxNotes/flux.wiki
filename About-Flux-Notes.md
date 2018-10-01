@@ -32,6 +32,7 @@ You need to update yarn configurations by entering the following commands:
 * [React-FlexBox-Grid](https://roylee0704.github.io/react-flexbox-grid/), for flex-box driven bootstrap-style grids
 * [Slate.js](https://github.com/ianstormtaylor/slate), version 0.20.2 and below, our library of choice for an interactive editor
 * [React-Router v4](https://reacttraining.com/react-router/web/guides/philosophy), for browser routing
+* [react-calendar-timeline](https://github.com/namespace-ee/react-calendar-timeline) v0.16.1, for Timeline visualizer
 * [rc-calendar](https://www.npmjs.com/package/rc-calendar), for selecting dates in full mode
 * [react-day-picker](https://github.com/gpbl/react-day-picker), for selecting dates in slim mode
 * [run-script-os](https://www.npmjs.com/package/run-script-os), for os-specific testing
