@@ -48,3 +48,5 @@ You need to update yarn configurations by entering the following commands:
 * [recharts](http://recharts.org/#/en-US/api), a charting library built on React components
 * [AutoSuggest](http://react-autosuggest.js.org), a library defining primitives to build simple, flexible, WAI-ARIA compliant React autocomplete components.
 * [fhirclient](https://github.com/smart-on-fhir/client-js), a library that allows handling of user authorization and support API operations against FHIR.
+* [Fuse.Js](http://fusejs.io/), lightweight fuzzy-search library with zero dependencies.
+* [ElasticLunr](http://elasticlunr.com/), lightweight full-text search engine in Javascript for browser search and offline search.
