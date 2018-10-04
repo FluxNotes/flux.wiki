@@ -50,3 +50,4 @@ You need to update yarn configurations by entering the following commands:
 * [fhirclient](https://github.com/smart-on-fhir/client-js), a library that allows handling of user authorization and support API operations against FHIR.
 * [Fuse.Js](http://fusejs.io/), lightweight fuzzy-search library with zero dependencies.
 * [ElasticLunr](http://elasticlunr.com/), lightweight full-text search engine in Javascript for browser search and offline search.
+* [Lunr](https://lunrjs.com/), lightweight full-text search that powers ElasticLunr. Used for searching the content of an open clinical note.
