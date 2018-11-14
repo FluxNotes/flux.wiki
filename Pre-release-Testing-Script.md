@@ -19,14 +19,33 @@ This document can evolve over time as features are changed and added.
     - The TDP reloads all sections correctly when done editing.
 
 ### Note Taking
+- [ ] Insert follow up template and choose GIST
+- [ ] Insert @recent labs
+- [ ] Insert #disease status #progressing.
+- [ ] Confirm TDP updates with new disease status value in summary with dashed line and line chart has new point plotted.
+- [ ] Sign the note. Confirm new data has solid underline.
+- [ ] Open the source note (your new note) for new disease status value.
+- [ ] Insert a placeholder. Switch to Point of Care and fill in placeholders. Confirm selections are added to note.
+
 - placeholders
 - inserters
 - creators
     update TDP
 
-
-
 ### Search
-- All 5 endpoints can be searched
+- [ ] All 5 endpoints can be searched
+- [ ] Search for 'complete'
+- [ ] Search for 'section'
+- [ ] Search for 'ibuprofen'
+- [ ] Search for 'remission'
+- [ ] Search for 'status'
+
+### Condition selection
+- [ ] Changing condition selection updates TDP
 
 ### Commands
+- [ ] Run the following commands and confirm updates:
+    - `flux_command('insert-structured-phrase', {phrase:'toxicity', fields: [{name:'adverseEvent', value: 'nausea'}, {name:'grade', value: 'grade 2'}]})`
+    - `flux_command('insert-structured-phrase', {phrase:'disease status', fields: [{name:'status', value: 'Stable'}, {name:'reasons', value: ['Physical exam', 'Symptoms']}]})`
+
+(TODO: Other places to pull info from: user manual, demo scripts, general app use)
