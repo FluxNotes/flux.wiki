@@ -23,7 +23,7 @@ This document can evolve over time as features are changed and added.
     - [ ] Reload application and ensure filter preferences are used
 - [ ] Clicking the minimap scrolls to the correct location in TDP
 - [ ] Minimap can be edited and sections can be added and removed.
-    - The TDP reloads all sections correctly when done editing.
+    - [ ] The TDP reloads all sections correctly when done editing.
 - [ ] Open Source Note for disease status value in Summary section
 - [ ] View source for the condition in Summary section
 - [ ] View source attachment for Pathology Report
@@ -32,13 +32,13 @@ This document can evolve over time as features are changed and added.
 Create a new note and do the following:
 - [ ] Insert follow up template and choose GIST. Hit Okay and confirm all shortcuts are properly added.
 - [ ] Insert @recent labs
-    - [ ] Click in the context tray to insert
+    - Click in the context tray to insert
 - [ ] Insert #disease status
-    - [ ] Autocomplete typing to insert
+    - Autocomplete typing to insert
 - [ ] Insert #progressing
-    - [ ] Choose from the context portal by clicking
+    - Choose from the context portal by clicking
 - [ ] Insert #imaging
-    - [ ] Choose from the context portal by using the arrow keys and enter key
+    - Choose from the context portal by using the arrow keys and enter key
 - [ ] Insert #as of #date and choose the date from the calendar
 - [ ] Confirm TDP updates with new disease status value in summary with dashed line, line chart has new point plotted, and timeline has new event.
 - [ ] Insert "experiencing #toxicity fatigue" (NOTE: test without using the hashtag)
@@ -79,6 +79,7 @@ Create a second note and do the following:
     - Insert GIST Condition and placeholders for toxicity and disease status.
     - `flux_command('insert-structured-phrase', {phrase:'toxicity', fields: [{name:'adverseEvent', value: 'nausea'}, {name:'grade', value: 'grade 2'}]})`
     - `flux_command('insert-structured-phrase', {phrase:'disease status', fields: [{name:'status', value: 'Stable'}, {name:'reasons', value: ['Physical exam', 'Symptoms']}]})`
+    - `flux_command('navigate_targeted_data_panel', {section:'Summary', subsection:'Most Recent Visit'})`
 
 ### View
 - [ ] Ensure iPad Pro view looks good
