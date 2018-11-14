@@ -1,6 +1,11 @@
-The following items should be manually tested in the application before a release to fluxnotes.org is made. Ideally, each item is tested on each of the endpoints.
+The following items should be manually tested in the application before a release to fluxnotes.org is made. Verify each endpoint works and do the remainder of the testing on `/pilot1`.
+
+After testing, any issues found should be make into Jira items. Review with team to determine priority and if any items will impact a release.
 
 This document can evolve over time as features are changed and added.
+
+### Local storage
+- [ ] At the start of testing, clear local storage. Later steps will test that preferences are saved and reloaded correctly.
 
 ### Application loads
 - [ ] `/demo1` loads
@@ -11,41 +16,73 @@ This document can evolve over time as features are changed and added.
 
 ### Targeted Data Panel
 - [ ] Each section can be loaded
-- [ ] Sections can toggle between their different visualizations
+- [ ] Each section can toggle between their different visualizations (to ensure type of each visualization works)
+    - [ ] Reload application and ensure all sections kept their preferred visualizer
 - [ ] Timeline loads correctly and can pan/zoom in time.
 - [ ] Filters can be applied to sections (Timeline - filter Over the Counter Meds)
+    - [ ] Reload application and ensure filter preferences are used
 - [ ] Clicking the minimap scrolls to the correct location in TDP
 - [ ] Minimap can be edited and sections can be added and removed.
     - The TDP reloads all sections correctly when done editing.
+- [ ] Open Source Note for disease status value in Summary section
+- [ ] View source for the condition in Summary section
+- [ ] View source attachment for Pathology Report
 
-### Note Taking
-- [ ] Insert follow up template and choose GIST
+### Note Editing
+Create a new note and do the following:
+- [ ] Insert follow up template and choose GIST. Hit Okay and confirm all shortcuts are properly added.
 - [ ] Insert @recent labs
-- [ ] Insert #disease status #progressing.
-- [ ] Confirm TDP updates with new disease status value in summary with dashed line and line chart has new point plotted.
+    - [ ] Click in the context tray to insert
+- [ ] Insert #disease status
+    - [ ] Autocomplete typing to insert
+- [ ] Insert #progressing
+    - [ ] Choose from the context portal by clicking
+- [ ] Insert #imaging
+    - [ ] Choose from the context portal by using the arrow keys and enter key
+- Insert #as of #date and choose the date from the calendar
+- [ ] Confirm TDP updates with new disease status value in summary with dashed line, line chart has new point plotted, and timeline has new event.
+- [ ] Insert "experiencing #toxicity fatigue" (NOTE: test without using the hashtag)
+- [ ] Insert #stop medication @active medication and choose a medication from the dropdown. Confirm updates in TDP.
+- [ ] Insert a placeholder. Switch to Point of Care and fill in placeholders. Confirm selections are added to note and reflected in TDP.
+- [ ] Confirm breadcrumbs updated to reflect all shortcuts used.
+- [ ] Insert the condition from the Summary section in TDP.
+- [ ] Copy "experiencing #toxicity fatigue" and paste it
+- [ ] Insert #nlptoxicity nausea grade 1. Confirm NLP engine updates phrases. *
+- [ ] Change the note name *
+- [ ] Check that bold and unordered lists work in the editor
+    - [ ] Check that underline, italics, and ordered lists work *
 - [ ] Sign the note. Confirm new data has solid underline.
-- [ ] Open the source note (your new note) for new disease status value.
-- [ ] Insert a placeholder. Switch to Point of Care and fill in placeholders. Confirm selections are added to note.
+- [ ] Open the source note from the new disease status value.
 
-- placeholders
-- inserters
-- creators
-    update TDP
+Create a second note and do the following:
+- [ ] Insert cancer condition, insert #disease status #progressing. Also insert #staging M1.
+- [ ] Delete all staging information. Ensure TDP updates to remove new staging data.
+- [ ] Use the Close button to close the note. Then reopen the note to ensure data reloads correctly.
+- [ ] Delete the note. Ensure TDP updates to remove new disease status data.
 
 ### Search
 - [ ] All 5 endpoints can be searched
-- [ ] Search for 'complete'
-- [ ] Search for 'section'
-- [ ] Search for 'ibuprofen'
-- [ ] Search for 'remission'
-- [ ] Search for 'status'
+- [ ] Search for the following phrases and ensure that TDP scrolls and highlights
+    - [ ] Search for 'complete'
+    - [ ] Search for 'section'
+    - [ ] Search for 'ibuprofen'
+    - [ ] Search for 'remission'
+    - [ ] Search for 'status'
+- Search for plain text in an open note
+- Search for structured data in an open note
 
 ### Condition selection
 - [ ] Changing condition selection to Fracture updates TDP. Can change back to cancer condition.
 
 ### Commands
-- [ ] Run the following commands and confirm updates:
+- [ ] Run the following commands and confirm updates to note:
+    - Insert GIST Condition and placeholders for toxicity and disease status.
     - `flux_command('insert-structured-phrase', {phrase:'toxicity', fields: [{name:'adverseEvent', value: 'nausea'}, {name:'grade', value: 'grade 2'}]})`
     - `flux_command('insert-structured-phrase', {phrase:'disease status', fields: [{name:'status', value: 'Stable'}, {name:'reasons', value: ['Physical exam', 'Symptoms']}]})`
+
+### View
+- [ ] Ensure iPad Pro view looks good
+
+* Items that are not strictly required, but are features in the app and should be working.
 
 (TODO: Other places to pull info from: user manual, demo scripts, general app use)
