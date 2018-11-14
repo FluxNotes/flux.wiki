@@ -45,14 +45,16 @@ Create a new note and do the following:
 - [ ] Insert #stop medication @active medication and choose a medication from the dropdown. Confirm updates in TDP.
 - [ ] Insert a placeholder. Switch to Point of Care and fill in placeholders. Confirm selections are added to note and reflected in TDP.
 - [ ] Confirm breadcrumbs updated to reflect all shortcuts used.
+- [ ] Hit enter to create a new paragraph. Ensure breadcrumbs are updated.
 - [ ] Insert the condition from the Summary section in TDP.
-- [ ] Copy "experiencing #toxicity fatigue" and paste it
+- [ ] Copy "experiencing #toxicity fatigue" from the note and paste it back into the note.
 - [ ] Insert #nlptoxicity nausea grade 1. Confirm NLP engine updates phrases. *
 - [ ] Change the note name *
 - [ ] Check that bold and unordered lists work in the editor
     - [ ] Check that underline, italics, and ordered lists work *
 - [ ] Sign the note. Confirm new data has solid underline.
 - [ ] Open the source note from the new disease status value.
+- [ ] Open a signed note and ensure it cannot be edited.
 
 Create a second note and do the following:
 - [ ] Insert cancer condition, insert #disease status #progressing. Also insert #staging M1.
@@ -62,21 +64,23 @@ Create a second note and do the following:
 
 ### Search
 - [ ] All 5 endpoints can be searched
-- [ ] Search for the following phrases and ensure that TDP scrolls and highlights
+- [ ] Search for the following phrases and ensure that TDP and clinical notes scroll and highlight
     - [ ] Search for 'complete'
     - [ ] Search for 'section'
     - [ ] Search for 'ibuprofen'
     - [ ] Search for 'remission'
     - [ ] Search for 'status'
-- Search for plain text in an open note
-- Search for structured data in an open note
+- [ ] Search for plain text in an open note
+- [ ] Search for structured data in an open note
 
 ### Condition selection
 - [ ] Changing condition selection to Fracture updates TDP. Can change back to cancer condition.
 
 ### Commands
-- [ ] Run the following commands and confirm updates to note:
-    - Insert GIST Condition and placeholders for toxicity and disease status.
+- [ ] Run the following commands and confirm updates to note and scrolling:
+    - Insert GIST Condition
+    - Insert toxicity placeholder by typing
+    - Insert disease status by choosing from note assistant.
     - `flux_command('insert-structured-phrase', {phrase:'toxicity', fields: [{name:'adverseEvent', value: 'nausea'}, {name:'grade', value: 'grade 2'}]})`
     - `flux_command('insert-structured-phrase', {phrase:'disease status', fields: [{name:'status', value: 'Stable'}, {name:'reasons', value: ['Physical exam', 'Symptoms']}]})`
     - `flux_command('navigate_targeted_data_panel', {section:'Summary', subsection:'Most Recent Visit'})`
@@ -84,6 +88,4 @@ Create a second note and do the following:
 ### View
 - [ ] Ensure iPad Pro view looks good
 
-* Items that are not strictly required, but are features in the app and should be working.
-
-(TODO: Other places to pull info from: user manual, demo scripts, general app use)
+\* Items that are not strictly required, but are features in the app and should be working.
