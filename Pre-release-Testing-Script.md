@@ -41,7 +41,7 @@ This document can evolve over time as features are changed and added.
 - [ ] Search for 'status'
 
 ### Condition selection
-- [ ] Changing condition selection updates TDP
+- [ ] Changing condition selection to Fracture updates TDP. Can change back to cancer condition.
 
 ### Commands
 - [ ] Run the following commands and confirm updates:
