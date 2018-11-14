@@ -39,7 +39,7 @@ Create a new note and do the following:
     - [ ] Choose from the context portal by clicking
 - [ ] Insert #imaging
     - [ ] Choose from the context portal by using the arrow keys and enter key
-- Insert #as of #date and choose the date from the calendar
+- [ ] Insert #as of #date and choose the date from the calendar
 - [ ] Confirm TDP updates with new disease status value in summary with dashed line, line chart has new point plotted, and timeline has new event.
 - [ ] Insert "experiencing #toxicity fatigue" (NOTE: test without using the hashtag)
 - [ ] Insert #stop medication @active medication and choose a medication from the dropdown. Confirm updates in TDP.
