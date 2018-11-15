@@ -5,7 +5,7 @@ After testing, any issues found should be make into Jira items. Review with team
 This document can evolve over time as features are changed and added.
 
 ### Local storage
-- [ ] At the start of testing, clear local storage. Later steps will test that preferences are saved and reloaded correctly.
+- [ ] At the start of testing, clear local storage and reload the application. Later steps will test that preferences are saved and reloaded correctly.
 
 ### Application loads
 - [ ] `/demo1` loads
@@ -24,6 +24,7 @@ This document can evolve over time as features are changed and added.
 - [ ] Clicking the minimap scrolls to the correct location in TDP
 - [ ] Minimap can be edited and sections can be added and removed.
     - [ ] The TDP reloads all sections correctly when done editing.
+    - [ ] Searching for results in sections that are removed are not found.
 - [ ] Open Source Note for disease status value in Summary section
 - [ ] View source for the condition in Summary section
 - [ ] View source attachment for Pathology Report
