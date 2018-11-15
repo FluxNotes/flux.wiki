@@ -58,7 +58,7 @@ Create a new note and do the following:
 - [ ] Open a signed note and ensure it cannot be edited.
 
 Create a second note and do the following:
-- [ ] Insert cancer condition, insert #disease status #progressing. Also insert #staging M1.
+- [ ] Insert cancer condition, insert #disease status #stable. Also insert #staging M1.
 - [ ] Delete all staging information. Ensure TDP updates to remove new staging data.
 - [ ] Use the Close button to close the note. Then reopen the note to ensure data reloads correctly.
 - [ ] Delete the note. Ensure TDP updates to remove new disease status data.
