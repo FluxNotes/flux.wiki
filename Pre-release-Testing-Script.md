@@ -78,7 +78,7 @@ Create a second note and do the following:
 - [ ] Changing condition selection to Fracture updates TDP. Can change back to cancer condition.
 
 ### Commands
-- [ ] Run the following commands and confirm updates to note and scrolling:
+- [ ] Run the following commands and confirm updates to note, TDP, and scrolling:
     - Insert GIST Condition
     - Insert toxicity placeholder by typing
     - Insert disease status by choosing from note assistant.
