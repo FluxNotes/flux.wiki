@@ -17,7 +17,7 @@
 - [[Profiling and Performance]]
 - [[Redux Implementation Guide]]
 - [[Shorthand Context Problem]]
-- [[Style Guide]]
+- [[JavaScript and HTML Code Style Guide]]
 - [[Testing]]
 - [[Third Party Libraries Changes]]
 - [[Demo Scenarios]] -- (out of date)
