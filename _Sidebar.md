@@ -7,7 +7,7 @@
 - [[Deployment Plan - Lite Mode]]
 - [[Developer Definition of Done]]
 - [[Dragon Software Information and Troubleshooting]]
-- [[Estimation and Testing Considerations]]
+- [[Key Application Features]]
 - [[Flux Notes Lite Demo Script]]
 - [[How To Create New Shortcuts]]
 - [[Interaction Between REACT.js Components in Flux]]
