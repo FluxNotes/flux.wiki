@@ -5,7 +5,7 @@ After testing, any issues found should be make into Jira items. Review with team
 This document can evolve over time as features are changed and added.
 
 ### Before testing
-- [ ] Check new features are included in script.
+- [ ] Check new features added in the current sprint are included as items in this script.
 
 ### Local storage
 - [ ] At the start of testing, clear local storage and reload the application. Later steps will test that preferences are saved and reloaded correctly.
