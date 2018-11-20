@@ -5,7 +5,6 @@
 - [[Declarative Shortcut Format]]
 - [[Demo Script]]
 - [[Deployment Plan - Lite Mode]]
-- [[Developer Definition of Done]]
 - [[Dragon Software Information and Troubleshooting]]
 - [[Flux Notes Lite Demo Script]]
 - [[How To Create New Shortcuts]]
