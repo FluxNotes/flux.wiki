@@ -14,6 +14,7 @@
 - [[Minimap Evaluation]]
 - [[Naming Convention for Visual Components]]
 - [[NLP Server: Provisioning and Troubleshooting]]
+- [[Pre Release Testing Script]]
 - [[Profiling and Performance]]
 - [[Redux Implementation Guide]]
 - [[Shorthand Context Problem]]
