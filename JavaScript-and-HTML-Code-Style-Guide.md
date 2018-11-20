@@ -22,7 +22,7 @@ If a function is intended only for use within the class, start it with an unders
 Only spaces after commas in argument list and after close paren but before brace
 E.g. getTumorSizeString(curStaging) {
 
-Use public class field syntax for binding functions - ex. handleChange = () => { ... };
+Use public class field syntax for binding functions - ex. `handleChange = () => { ... };`
 # Semi-colons
 Semi-colons should be used at end of every line
 # Imports
