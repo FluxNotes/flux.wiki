@@ -1,3 +1,5 @@
+*NOTE: This page has been archived. The information it is is presented in other locations. It will no longer be updated and can be assumed to be out of date.*
+
 When completing an assigned JIRA task or sub-task involving coding, the following checklist must all be complete in order to move the item to done in JIRA.
 
 1. JIRA item moved to In Progress when started
