@@ -1,15 +1,19 @@
 # Spacing/tabs
 4 spaces (no tabs)
 # Console.logs
-Console.errors and console.warn are ok but no console.logs (even if commented out) debugging
+`console.error` and `console.warn` are ok but no `console.logs` (even if commented out) debugging
 # Braces
 On same line except when line continuation and then brace on line by itself outdented to line up with start of original line. Example:
- if (curStaging.nStage.coding.displayText.length === 0 &&
-            var1 &&
-            var2 )
-   { 
+``` JavaScript
+if (curStaging.nStage.coding.displayText.length === 0
+        && var1
+        && var2
+) {
+    // Code
+}
+```
 # Variables
-Use let for variables that will be changing and const for variables that won't.
+Use `let` for variables that will be changing and `const` for variables that won't.
 # Strings
 **Open Question:** We need to decide on a singlequote-vs-doublequote-vs-backquote converion.
 # Template Literals vs. String Expression
@@ -20,7 +24,7 @@ Function names are camel case with lower case starting letter
 If a function is intended only for use within the class, start it with an underscore then lower case letter
 
 Only spaces after commas in argument list and after close paren but before brace
-E.g. getTumorSizeString(curStaging) {
+E.g. `getTumorSizeString(curStaging) {`
 
 Use public class field syntax for binding functions - ex. `handleChange = () => { ... };`
 # Semi-colons
@@ -44,5 +48,5 @@ JIRA: Create linter that can be run manually on selected code files
 # Dates
 Make sure all date formatting and parsing is done using moment library instead of custom formatting functions. If you see any legacy cases of this in code you are editing, please replace them or add a JIRA to do it.
 
-#Questions?
+# Questions?
 Should we be using single quotes vs. double quotes for strings?
