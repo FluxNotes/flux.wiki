@@ -58,6 +58,7 @@ Create a new note and do the following:
     - [ ] Check that underline, italics, and ordered lists work *
 - [ ] Sign the note. Confirm new data has solid underline.
 - [ ] Open the source note from the new disease status value.
+- [ ] Open the source note from the new stopped medication value.
 - [ ] Open a signed note and ensure it cannot be edited.
 
 Create a second note and do the following:
