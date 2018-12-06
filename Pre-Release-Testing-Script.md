@@ -69,7 +69,6 @@ Create a second note and do the following:
 - [ ] Delete the note. Ensure TDP updates to remove new disease status data.
 
 ### Search
-- [ ] All 5 endpoints can be searched
 - [ ] Search for the following phrases and ensure that TDP and clinical notes scroll and highlight
     - [ ] Search for 'complete'
     - [ ] Search for 'section'
