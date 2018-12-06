@@ -91,6 +91,7 @@ Create a second note and do the following:
     - Insert disease status placeholder by choosing from note assistant.
     - Switch to Point of Care mode.
     - `flux_command('insert-structured-phrase', {phrase:'toxicity', fields: [{name:'adverseEvent', value: 'nausea'}, {name:'grade', value: 'grade 2'}]})`
+    - `flux_command('insert-structured-phrase', {phrase:'toxicity', fields: [{name:'adverseEvent', value: 'fatigue'}, {name:'grade', value: 'grade 2'}]})`
     - `flux_command('insert-structured-phrase', {phrase:'disease status', fields: [{name:'status', value: 'Stable'}, {name:'reasons', value: ['Physical exam', 'Symptoms']}]})`
     - `flux_command('navigate_targeted_data_panel', {section:'Summary', subsection:'Most Recent Visit'})`
 
