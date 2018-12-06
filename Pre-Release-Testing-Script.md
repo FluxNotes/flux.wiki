@@ -35,7 +35,10 @@ This document can evolve over time as features are changed and added.
 
 ### Note Editing
 Create a new note and do the following:
-- [ ] Insert follow up template and choose GIST. Hit Okay and confirm all shortcuts are properly added.
+- [ ] Insert follow up template 
+    - [ ] Hovering over the pick list choices bolds the corresponding shortcut in the editor
+    - [ ] Hovering over the pick list choices scrolls the corresponding shortcut into view on smaller screens
+    - [ ] Choose GIST for condition. Hit Okay and confirm all shortcuts are properly added.
 - [ ] Insert @recent labs
     - Click in the context tray to insert
 - [ ] Insert #disease status
