@@ -39,6 +39,9 @@ Create a new note and do the following:
     - [ ] Hovering over the pick list choices bolds the corresponding shortcut in the editor
     - [ ] Hovering over the pick list choices scrolls the corresponding shortcut into view on smaller screens
     - [ ] Choose GIST for condition. Hit Okay and confirm all shortcuts are properly added.
+    - [ ] Focus the cursor in the middle of a line of the ONCOHIST section. Type some text and confirm that the text shows up as regular black text
+    - [ ] Focus the cursor at the end of a line of the ONCOHIST section. Hit enter and type some text and confirm that the newline and text are inserted properly.
+    - [ ] Close and re-open the note. Confirm that the typed content remains in the note.
 - [ ] Insert @recent labs
     - Click in the context tray to insert
 - [ ] Insert #disease status
