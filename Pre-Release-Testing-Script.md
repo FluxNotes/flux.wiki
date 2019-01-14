@@ -102,6 +102,6 @@ Create a second note and do the following:
 - [ ] Ensure iPad Pro view looks good
 
 ### Scripts
-- [ ] Ensure the script to update all dates on the hardcoded JSON files runs correctly
+- [ ] Ensure the script to update all dates on the hardcoded JSON files runs correctly (NOTE: Recent Encounter will only appear in app before 4:00pm)
 
 \* Items that are not strictly required, but are features in the app and should be working.
