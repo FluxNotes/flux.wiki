@@ -101,4 +101,7 @@ Create a second note and do the following:
 ### View
 - [ ] Ensure iPad Pro view looks good
 
+### Scripts
+- [ ] Ensure the script to update all dates on the hardcoded JSON files runs correctly
+
 \* Items that are not strictly required, but are features in the app and should be working.
