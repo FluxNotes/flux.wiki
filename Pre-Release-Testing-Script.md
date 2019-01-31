@@ -15,6 +15,7 @@ This document can evolve over time as features are changed and added.
 - [ ] `/demo2` loads
 - [ ] `/pilot1` loads
 - [ ] `/ccp` loads
+- [ ] `/ccp2` loads
 - [ ] `/pilot1np` loads
 
 ### Targeted Data Panel
