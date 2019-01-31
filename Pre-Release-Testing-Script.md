@@ -45,6 +45,8 @@ Create a new note and do the following:
     - [ ] Close and re-open the note. Confirm that the typed content remains in the note.
 - [ ] Insert @recent labs
     - Click in the context tray to insert
+- [ ] Insert @vitals
+    - Autocomplete typing to insert
 - [ ] Insert #disease status
     - Autocomplete typing to insert
 - [ ] Insert #progressing
