@@ -10,6 +10,9 @@ This document can evolve over time as features are changed and added.
 ### Local storage
 - [ ] At the start of testing, clear local storage and reload the application. Later steps will test that preferences are saved and reloaded correctly.
 
+### Scripts
+- [ ] Ensure the script to update all dates on the hardcoded JSON files runs correctly (NOTE: Recent Encounter will only appear in app before 4:00pm)
+
 ### Application loads
 - [ ] `/demo1` loads
 - [ ] `/demo2` loads
@@ -103,8 +106,5 @@ Create a second note and do the following:
 
 ### View
 - [ ] Ensure iPad Pro view looks good
-
-### Scripts
-- [ ] Ensure the script to update all dates on the hardcoded JSON files runs correctly (NOTE: Recent Encounter will only appear in app before 4:00pm)
 
 \* Items that are not strictly required, but are features in the app and should be working.
