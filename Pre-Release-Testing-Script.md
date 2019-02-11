@@ -12,14 +12,17 @@ This document can evolve over time as features are changed and added.
 
 ### Scripts
 - [ ] Ensure the script to update all dates on the hardcoded JSON files runs correctly (NOTE: Recent Encounter will only appear in app before 4:00pm)
+    - [ ] `yarn patient-date-update src/dataaccess/HardCodedPatientMidYearDemo18.json 100`
+    - [ ] `yarn patient-date-update src/dataaccess/HardCodedSarcomaPatient.json 100`
+    - [ ] `yarn patient-date-update src/dataaccess/HardCodedPatient.json 32`
 
 ### Application loads
-- [ ] `/demo1` loads
-- [ ] `/demo2` loads
-- [ ] `/pilot1` loads
+- [ ] `/demo1` loads and has a visit reason
+- [ ] `/demo2` loads and has a visit reason
+- [ ] `/pilot1` loads and has a visit reason
 - [ ] `/ccp` loads
 - [ ] `/ccp2` loads
-- [ ] `/pilot1np` loads
+- [ ] `/pilot1np` loads 
 
 ### Targeted Data Panel
 - [ ] Each section can be loaded
