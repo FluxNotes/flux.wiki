@@ -38,10 +38,14 @@ Many cases might arise during debugging where seeing the nodes in the document c
 |------- Text
 |------- Text
 |--- Block
+|------- Text
+|------- Inline
+|------- Text
+|---------- Text
+|------- Text
 |------- Inline
 |---------- Text
-|------- Inline
-|---------- Text
+|------- Text
 |--- Block
 |------- Text
 |--- ...
