@@ -14,7 +14,11 @@ This document can evolve over time as features are changed and added.
 - [ ] Ensure the script to update all dates on the hardcoded JSON files runs correctly (NOTE: Recent Encounter will only appear in app before 4:00pm)
     - [ ] `yarn patient-date-update src/dataaccess/HardCodedPatientMidYearDemo18.json 100`
     - [ ] `yarn patient-date-update src/dataaccess/HardCodedSarcomaPatient.json 100`
-    - [ ] `yarn patient-date-update src/dataaccess/HardCodedPatient.json 32`
+    ~- [ ] `yarn patient-date-update src/dataaccess/HardCodedPatient.json 32`~
+    - [ ] `yarn patient-date-update src/dataaccess/BreastMainTreatmentDebra.json 32`
+    - [ ] `yarn patient-date-update src/dataaccess/BreastMainTreatmentDiabetesHypertensionJane.json 32`
+    - [ ] `yarn patient-date-update src/dataaccess/BreastMainTreatmentTry3Ella.json 100`
+    - [ ] `yarn patient-date-update src/dataaccess/GistAdjuvantIhanos.json 100`
 
 ### Application loads
 - [ ] `/demo1` loads and has a visit reason
