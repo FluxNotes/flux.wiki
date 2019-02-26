@@ -11,6 +11,12 @@ Insert this line before the `if (typeof value === 'object')` block (as of 5/3/20
 1. Flux created SourceClinicalNote while it is still in development in the SHR. Due to this, some manual edits to the generated classes is needed:
   - Manually create the `src/model/shr/base/SourceClinicalNote.js` file.
   - Add `get` and `set` methods for SourceClinicalNotes in `src/model/shr/base/Entry.js`.
+    - Add code below to the `toJSON` function in `src/model/shr/base/Entry.js`.
+```js
+  if (this.sourceClinicalNote != null) {
+    inst['SourceClinicalNote'] = typeof this.sourceClinicalNote.toJSON === 'function' ? this.sourceClinicalNote.toJSON() : this.sourceClinicalNote;
+  }
+```
 
 2. Until this issue is resolved: https://github.com/standardhealth/shr-es6-export/issues/37 the generated Coding and CodeableConcept classes do not support implicit mapping from codes. Current workaround is to manually update the fromFHIR methods in these 2 classes, and add a case where the `fhir` parameter is a string instead of the expected object:
 Coding.js
