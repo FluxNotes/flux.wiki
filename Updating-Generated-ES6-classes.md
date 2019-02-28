@@ -71,3 +71,7 @@ CodeableConcept.js
     return inst;
   }
 ```
+
+3. Until this issue is resolved: https://github.com/standardhealth/shr-es6-export/issues/39  certain fields in fromFHIR need to be updated:
+   - ConditionPresentAssertion
+     - `fhir['code']` should map to `inst.findingTopicCode` not `inst.conditionOrDiagnosisCode`
