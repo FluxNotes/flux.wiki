@@ -51,3 +51,4 @@ You need to update yarn configurations by entering the following commands:
 * [Fuse.Js](http://fusejs.io/), lightweight fuzzy-search library with zero dependencies.
 * [ElasticLunr](http://elasticlunr.com/), lightweight full-text search engine in Javascript for browser search and offline search.
 * [Lunr](https://lunrjs.com/), lightweight full-text search that powers ElasticLunr. Used for searching the content of an open clinical note.
+* [Nock](https://github.com/nock/nock), an HTTP server mocking library used to mock out endpoints in unit tests.
