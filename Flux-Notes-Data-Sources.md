@@ -11,6 +11,14 @@ Each of these data sources extend the `IDataSource` class (`src/dataaccess/IData
 
 # Creating A New Data Source
 
+## Naming Convention
+
+All data sources provide Flux Notes Object Model as output and accept it as input. What differentiates them from each other is what data format and protocol they use on the other side to retrieve and store data external to the application. The name of the data source should reflect the expected format and protocol for data between the application and the external data source.
+
+For example, if the incoming data is FHIR DSTU2 coming from a REST API, an appropriate name would be `FhirDstu2RestApiDataSource.jsx` which clearly indicates the incoming format and protocol of the data.
+
+## Implementation
+
 1. Create a new file `src/dataaccess/NewDataSource.jsx` (with a descriptive name) and make a class that extends `IDataSource`:
 
 ``` JavaScript
