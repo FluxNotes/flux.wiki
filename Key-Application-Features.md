@@ -14,16 +14,17 @@ This list should be used for:
 8. Pre-Encounter
 9. Insert Fracture condition into note - context correct
 ## 2. Slim Mode
-## 3. Note Parsing
-## 4. REST Server
-## 5. Point of Care
-## 6. Search
-## 7. Tests
+## 3. Tablet App
+## 4. Note Parsing
+## 5. REST Server
+## 6. Point of Care
+## 7. Search
+## 8. Tests
 1. back-end
 2. UI
-## 8. Demonstration Script
-## 9. Documentation
+## 9. Demonstration Script
+## 10. Documentation
 1. Approach/Format
 2. Setup/Technical Components used
-## 10. IE and Chrome Support
-## 11. Date Updater
+## 11. IE and Chrome Support
+## 12. Date Updater
