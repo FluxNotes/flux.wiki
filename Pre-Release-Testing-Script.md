@@ -25,6 +25,11 @@ This document can evolve over time as features are changed and added.
 - [ ] `/ccp` loads
 - [ ] `/ccp2` loads
 - [ ] `/pilot1np` loads 
+- [ ] `/launchcompass` loads 
+    - [ ] Visit [Moonshot Dev Server](http://moonshot-dev.mitre.org:4001/?auth_error=&fhir_version_1=r2&fhir_version_2=r2&iss=&launch_ehr=1&launch_url=http%3A%2F%2Flocalhost%3A3000%2Flaunchcompass&patient=&prov_skip_auth=1&provider=&pt_skip_auth=1&public_key=&sb=&sde=&sim_ehr=0&token_lifetime=15&user_pt=)
+    - [ ] Launch `http://localhost:3000/launchcompass`
+    - [ ] At patient select, choose a McOde patient that isn't Marissa (She has > 1000 encounters and will take a long time to load)
+    - *N.B.* If you run into problems find Dylan Hall or Rob Dingwell for troubleshooting
 
 ### Targeted Data Panel
 - [ ] Each section can be loaded
