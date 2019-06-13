@@ -124,7 +124,7 @@ Create a second note and do the following:
     - [ ] Clicking on a topic header (e.g. demographic) selects all filters of that topic
 - [ ] Selection of treatments works
     - [ ] Treatments can be added to the `include only` row through the popup
-            - [ ] The table legend appears when an included treatment is selected
+    - [ ] The table legend appears when an included treatment is selected
     - [ ] Treatments can be selected for combination using `select treatments` button
     - [ ] Combined treatments have the appropriate positive and negative percent change numbers (green and red)
 - [ ] Clicking the side effects dropdown produces a list of options
