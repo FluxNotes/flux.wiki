@@ -115,6 +115,30 @@ Create a second note and do the following:
     - `flux_command('insert-structured-phrase', {phrase:'disease status', fields: [{name:'status', value: 'Stable'}, {name:'reasons', value: ['Physical exam', 'Symptoms']}]})`
     - `flux_command('navigate_targeted_data_panel', {section:'Summary', subsection:'Most Recent Visit'})`
 
+### Compass Treatment Options
+- [ ] Table loads
+- [ ] Filter buttons work
+    - [ ] Select all selects every filter
+    - [ ] Unselect all deselects every filter
+    - [ ] Clicking on a filter selects that filter
+    - [ ] Clicking on a topic header (e.g. demographic) selects all filters of that topic
+- [ ] Selection of treatments works
+    - [ ] Treatments can be added to the `include only` row through the popup
+            - [ ] The table legend appears when an included treatment is selected
+    - [ ] Treatments can be selected for combination using `select treatments` button
+    - [ ] Combined treatments have the appropriate positive and negative percent change numbers (green and red)
+- [ ] Clicking the side effects dropdown produces a list of options
+    - [ ] Clicking one of the options produces a percent value for every row
+- [ ] Icons view works
+    - [ ] Clicking `icons` button switches table view
+    - [ ] Clicking `1 yr`, `3 yr`, and `5 yr` buttons changes the data in the view
+    - [ ] Can toggle between additional treatments to see changes, as well as seeing the base treatment by itself
+        - [ ] Choosing an additional treatment changes the color of and style of some bubbles
+        - [ ] Table underneath the additional treatment shows side effects
+        - [ ] Values to the left of icon table are correct with current selected treatment
+
+
+
 ### View
 - [ ] Ensure iPad Pro view looks good
 
