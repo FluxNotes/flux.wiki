@@ -117,26 +117,39 @@ Create a second note and do the following:
 
 ### Compass Treatment Options
 - [ ] Table loads
+- [ ] Selection of treatments works
+    - [ ] Clicking `add/remove` in the `include only` section brings up a list of treatment options
+        - [ ] Selecting `radiation therapy` populates the first row with that treatment data
+    - [ ] The table legend appears when an included treatment is selected
+        - [ ] The first entry in the legend reads `survived with radiation therapy alone`
+    - [ ] Clicking `select treatments` in the `combine with` section brings up a list of treatment options
+        - [ ] Selecting `chemotherapy` and `surgery` adds two rows to the table
+        - [ ] `chemotherapy` has 93 patients and 100% 1yr survival, which is up 3% (green)
+        - [ ] `surgery` has 176 patients and 96% 1yr survival, which is down 1% (red)
+    - [ ] Unselecting `surgery` from the `select treatments` dropdown removes that row in the table
+
 - [ ] Filter buttons work
     - [ ] Select all selects every filter
     - [ ] Unselect all deselects every filter
-    - [ ] Clicking on a filter selects that filter
+    - [ ] Clicking on the `age` filter selects that filter
+        - [ ] `radiation therapy` has 12 patients and `chemotherapy` has 25 patients with the filter selected
     - [ ] Clicking on a topic header (e.g. demographic) selects all filters of that topic
-- [ ] Selection of treatments works
-    - [ ] Treatments can be added to the `include only` row through the popup
-    - [ ] The table legend appears when an included treatment is selected
-    - [ ] Treatments can be selected for combination using `select treatments` button
-    - [ ] Combined treatments have the appropriate positive and negative percent change numbers (green and red)
+        - [ ] Selecting all demographic filters reduces the patient count for both treatments to 3
+    - [ ] Clicking on the topic header again unselects all filters of that topic if they are all selected
+
 - [ ] Clicking the side effects dropdown produces a list of options
-    - [ ] Clicking one of the options produces a percent value for every row
+    - [ ] Selecting fatigue changes the side effect column for `radiation therapy` to `33%`.
+    - [ ] Selecting `Most Common` shows `erectile dysfunction` and `Nausea and vomiting` for `radiation therapy` with no filters selected.
 - [ ] Icons view works
     - [ ] Clicking `icons` button switches table view
     - [ ] Clicking `1 yr`, `3 yr`, and `5 yr` buttons changes the data in the view
+        - [ ] Under `1 yr`, 4 bubbles are filled in
+        - [ ] Under `3 yr`, 10 bubbles are filled in
+        - [ ] Under `5 yr`, 22 bubbles are filled in
+            - [ ] The text to the left reads `22/100 die with radiation therapy alone`.
     - [ ] Can toggle between additional treatments to see changes, as well as seeing the base treatment by itself
-        - [ ] Choosing an additional treatment changes the color of and style of some bubbles
-        - [ ] Table underneath the additional treatment shows side effects
-        - [ ] Values to the left of icon table are correct with current selected treatment
-
+        - [ ] Clicking on chemotherapy under `1 yr` colors all 4 of the bubbles
+        - [ ] Table underneath the additional treatment shows side effects, with 89 for fatigue
 
 
 ### View
