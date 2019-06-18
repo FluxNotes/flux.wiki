@@ -124,8 +124,7 @@ Create a second note and do the following:
         - [ ] The first entry in the legend reads `survived with radiation therapy alone`
     - [ ] Clicking `select treatments` in the `combine with` section brings up a list of treatment options
         - [ ] Selecting `chemotherapy` and `surgery` adds two rows to the table
-        - [ ] `chemotherapy` has 93 patients and 100% 1yr survival, which is up 3% (green)
-        - [ ] `surgery` has 176 patients and 96% 1yr survival, which is down 1% (red)
+        - [ ] Each row has some percentage values for every year column, with red or green segments in the gray bar representing percent changes
     - [ ] Unselecting `surgery` from the `select treatments` dropdown removes that row in the table
 - [ ] Verify sorting buttons work
     - [ ] Select all treatments under `combine with` and none under `include only`
@@ -136,23 +135,22 @@ Create a second note and do the following:
     - [ ] Select all selects every filter
     - [ ] Unselect all deselects every filter
     - [ ] Clicking on the `age` filter selects that filter
-        - [ ] `radiation therapy` has 12 patients and `chemotherapy` has 16 patients with the filter selected
+        - [ ] Selected treatments lose some patients when the filter is selected
     - [ ] Clicking on a topic header (e.g. demographic) selects all filters of that topic
-        - [ ] Selecting all demographic filters reduces the patient count for both treatments to 3
+        - [ ] Selecting all demographic filters reduces the patient count for the treatments
     - [ ] Clicking on the topic header again unselects all filters of that topic if they are all selected
 - [ ] Clicking the side effects dropdown produces a list of options
-    - [ ] Selecting fatigue changes the side effect column for `radiation therapy` to `33%`.
-    - [ ] Selecting `Most Common` shows `erectile dysfunction` and `Nausea and vomiting` for `radiation therapy` with no filters selected.
+    - [ ] Selecting `fatigue` changes the side effect column for the treatments to a single percentage value.
+    - [ ] Selecting `Most Common` shows two side effects with their name and percentage value listed.
 - [ ] Icons view works
     - [ ] Clicking `icons` button switches table view
+        - [ ] Switching to `icons` view with no treatment selected shows "No included treatment chosen."
+        - [ ] Selecting `radiation therapy` for included treatment, and all treatment options for compared, renders the actual bubble grid
     - [ ] Clicking `1 yr`, `3 yr`, and `5 yr` buttons changes the data in the view
-        - [ ] Under `1 yr`, 4 bubbles are filled in
-        - [ ] Under `3 yr`, 10 bubbles are filled in
-        - [ ] Under `5 yr`, 22 bubbles are filled in
-            - [ ] The text to the left reads `22/100 die with radiation therapy alone`.
+            - [ ] The numerator of the text on the left matches the number of gray bubbles
     - [ ] Can toggle between additional treatments to see changes, as well as seeing the base treatment by itself
-        - [ ] Clicking on chemotherapy under `1 yr` colors all 4 of the bubbles
-        - [ ] Table underneath the additional treatment shows side effects, with 89 for fatigue
+        - [ ] Clicking on a treatment option changes the number of bubbles grayed in
+        - [ ] The table underneath the additional treatment shows side effects percentage
 
 
 ### View
