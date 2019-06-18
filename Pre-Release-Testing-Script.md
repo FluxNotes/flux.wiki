@@ -127,16 +127,19 @@ Create a second note and do the following:
         - [ ] `chemotherapy` has 93 patients and 100% 1yr survival, which is up 3% (green)
         - [ ] `surgery` has 176 patients and 96% 1yr survival, which is down 1% (red)
     - [ ] Unselecting `surgery` from the `select treatments` dropdown removes that row in the table
-
+- [ ] Verify sorting buttons work
+    - [ ] Select all treatments under `combine with` and none under `include only`
+    - [ ] Clicking on the `user` icon sorts the rows by number of patients
+    - [ ] Clicking on `1 yr`, `3 yr` and `5 yr` headers sorts each row by survival rate for that column
+    - [ ] Clicking on a header twice reverses sort order, and a third time brings it back to normal
 - [ ] Filter buttons work
     - [ ] Select all selects every filter
     - [ ] Unselect all deselects every filter
     - [ ] Clicking on the `age` filter selects that filter
-        - [ ] `radiation therapy` has 12 patients and `chemotherapy` has 25 patients with the filter selected
+        - [ ] `radiation therapy` has 12 patients and `chemotherapy` has 16 patients with the filter selected
     - [ ] Clicking on a topic header (e.g. demographic) selects all filters of that topic
         - [ ] Selecting all demographic filters reduces the patient count for both treatments to 3
     - [ ] Clicking on the topic header again unselects all filters of that topic if they are all selected
-
 - [ ] Clicking the side effects dropdown produces a list of options
     - [ ] Selecting fatigue changes the side effect column for `radiation therapy` to `33%`.
     - [ ] Selecting `Most Common` shows `erectile dysfunction` and `Nausea and vomiting` for `radiation therapy` with no filters selected.
