@@ -146,7 +146,8 @@ Create a second note and do the following:
     - [ ] Clicking `icons` button switches table view
         - [ ] Switching to `icons` view with no treatment selected shows "No included treatment chosen."
         - [ ] Selecting `radiation therapy` for included treatment, and all treatment options for compared, renders the actual bubble grid
-    - [ ] Clicking `1 yr`, `3 yr`, and `5 yr` buttons changes the data in the view
+    - [ ] Clicking `1 yr`, `3 yr`, and `5 yr` buttons changes the data in the view 
+
             - [ ] The numerator of the text on the left matches the number of gray bubbles
     - [ ] Can toggle between additional treatments to see changes, as well as seeing the base treatment by itself
         - [ ] Clicking on a treatment option changes the number of bubbles grayed in
