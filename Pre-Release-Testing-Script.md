@@ -116,42 +116,36 @@ Create a second note and do the following:
     - `flux_command('navigate_targeted_data_panel', {section:'Summary', subsection:'Most Recent Visit'})`
 
 ### Compass Treatment Options
-- [ ] Table loads
-- [ ] Selection of treatments works
-    - [ ] Clicking `add/remove` in the `include only` section brings up a list of treatment options
-        - [ ] Selecting `radiation therapy` populates the first row with that treatment data
-    - [ ] The table legend appears when an included treatment is selected
-        - [ ] The first entry in the legend reads `survived with radiation therapy alone`
-    - [ ] Clicking `select treatments` in the `combine with` section brings up a list of treatment options
-        - [ ] Selecting `chemotherapy` and `surgery` adds two rows to the table
-        - [ ] Each row has some percentage values for every year column, with red or green segments in the gray bar representing percent changes
-    - [ ] Unselecting `surgery` from the `select treatments` dropdown removes that row in the table
-- [ ] Verify sorting buttons work
-    - [ ] Select all treatments under `combine with` and none under `include only`
-    - [ ] Clicking on the `user` icon sorts the rows by number of patients
-    - [ ] Clicking on `1 yr`, `3 yr` and `5 yr` headers sorts each row by survival rate for that column
-    - [ ] Clicking on a header twice reverses sort order, and a third time brings it back to normal
-- [ ] Filter buttons work
-    - [ ] Select all selects every filter
-    - [ ] Unselect all deselects every filter
+- [ ] Filter buttons work for similar patients selection
+    - [ ] `Select all` selects every filter
+    - [ ] `Unselect all` deselects every filter
     - [ ] Clicking on the `age` filter selects that filter
         - [ ] Selected treatments lose some patients when the filter is selected
     - [ ] Clicking on a topic header (e.g. demographic) selects all filters of that topic
         - [ ] Selecting all demographic filters reduces the patient count for the treatments
     - [ ] Clicking on the topic header again unselects all filters of that topic if they are all selected
+- [ ] Table loads data
+    - [ ] A list of similar patient treatments and combinations of treatments populate in the first column
+    - [ ] Number of patients with the corresponding treatment or treatment combination populates in the second column, initially sorted from most to least
+    - [ ] Overall survival rates of `1 yr`, `3 yr`, and `5 yr` populate with bar charts showing percentage
+    - [ ] Side effects initially filtered by `Most Common` appear in the last column
+    - [ ] The table legend appears at the bottom of the table showing `survived with treatment` and `all deaths`
+- [ ] Verify sorting buttons in table work
+    - [ ] Clicking on the `user` icon sorts the rows by number of patients
+    - [ ] Clicking on `1 yr`, `3 yr`, and `5 yr` headers sorts each row by survival rate for that column
+    - [ ] Clicking on a header twice reverses sort order, and a third time brings it back to normal
 - [ ] Clicking the side effects dropdown produces a list of options
-    - [ ] Selecting `fatigue` changes the side effect column for the treatments to a single percentage value.
-    - [ ] Selecting `Most Common` shows two side effects with their name and percentage value listed.
+    - [ ] Selecting `fatigue` changes the side effect column for the treatments to a single percentage value
+    - [ ] Selecting `Most Common` shows two side effects with their name and percentage value listed
 - [ ] Icons view works
-    - [ ] Clicking `icons` button switches table view
-        - [ ] Switching to `icons` view with no treatment selected shows "No included treatment chosen."
-        - [ ] Selecting `radiation therapy` for included treatment, and all treatment options for compared, renders the actual bubble grid
+    - [ ] Clicking `icons` button switches from table view to icons view
+        - [ ] Switching to `icons` view with no treatments (when similar patient count is 0) shows "No data. Choose a different selection or similar patients criteria."
+        - [ ] Selecting `radiation therapy` for treatment renders the corresponding bubble grid
+            - [ ] Survival should match percentage in the corresponding table bar chart for that timescale
     - [ ] Clicking `1 yr`, `3 yr`, and `5 yr` buttons changes the data in the view 
-        - [ ] The numerator of the text on the left matches the number of gray bubbles
-    - [ ] Can toggle between additional treatments to see changes, as well as seeing the base treatment by itself
+        - [ ] The numerator of the text on the right (deaths) matches the number of solid gray bubbles
+    - [ ] Can toggle between additional treatments to see changes
         - [ ] Clicking on a treatment option changes the number of bubbles grayed in
-        - [ ] The table underneath the additional treatment shows side effects percentage
-
 
 ### View
 - [ ] Ensure iPad Pro view looks good
