@@ -154,6 +154,8 @@ Create a second note and do the following:
             - [ ] (-) will be red
             - [ ] 0 will be black
         - [ ] With `chemotherapy` selected, clicking on other treatment rows (not the compare icon) will display the icons chart for that treatment
+            - [ ] Clicking on a treatment that has a positive overall survival number will show that number of green outline circles and reference it in the text (green)
+            - [ ] Clicking on a treatment that has a zero or negative overall survival number will reference it in the text (red for negative, black for zero)
     - [ ] Changing patient props to reduce the patient cohort will remove the selected treatment if it is no longer in the data and display the defaulted top treatment instead
     - [ ] Deselecting the treatment will revert everything to its initial state
     - [ ] Selecting `radiation therapy` for treatment renders the corresponding bubble grid
