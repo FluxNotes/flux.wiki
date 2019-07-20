@@ -137,15 +137,32 @@ Create a second note and do the following:
 - [ ] Clicking the side effects dropdown produces a list of options
     - [ ] Selecting `fatigue` changes the side effect column for the treatments to a single percentage value
     - [ ] Selecting `Most Common` shows two side effects with their name and percentage value listed
+- [ ] Selecting a treatment works
+    - [ ] Clicking on the compare icon for `chemotherapy` will move its column to the top
+        - [ ] The first row should be visually distinct from the rest of the rows
+        - [ ] The remaining columns should have survival bar charts which compare to the first row
+        - [ ] The legend should include items for an increase and decrease in survival due to treatment
+        - [ ] Sorting should work on all rows except the first row
+- [ ] Deselecting the selected `chemotherapy` treatment should revert everything to its initial state
 - [ ] Icons view works
     - [ ] Clicking `icons` button switches from table view to icons view
+        - [ ] `Surgery` should be displayed as default if no treatment is selected
         - [ ] Switching to `icons` view with no treatments (when similar patient count is 0) shows "No data. Choose a different selection or similar patients criteria."
-        - [ ] Selecting `radiation therapy` for treatment renders the corresponding bubble grid
-            - [ ] Survival should match percentage in the corresponding table bar chart for that timescale
+    - [ ] Selecting `chemotherapy` will move it to the top row and display it
+        - [ ] The `Overall Survival` column of all other treatments will change to reflect number of additional (+) or less (-) patients survived for the selected timescale
+            - [ ] (+) will be green
+            - [ ] (-) will be red
+            - [ ] 0 will be black
+        - [ ] With `chemotherapy` selected, clicking on other treatment rows (not the compare icon) will display the icons chart for that treatment
+    - [ ] Changing patient props to reduce the patient cohort will remove the selected treatment if it is no longer in the data and display the defaulted top treatment instead
+    - [ ] Deselecting the treatment will revert everything to its initial state
+    - [ ] Selecting `radiation therapy` for treatment renders the corresponding bubble grid
+        - [ ] Survival should match percentage in the corresponding table bar chart for that timescale
     - [ ] Clicking `1 yr`, `3 yr`, and `5 yr` buttons changes the data in the view 
         - [ ] The numerator of the text on the right (deaths) matches the number of solid gray bubbles
     - [ ] Can toggle between additional treatments to see changes
         - [ ] Clicking on a treatment option changes the number of bubbles grayed in
+    - [ ] Deselecting a treatment row (not the compare icon) will no display a chart and instead show "No treatment selected."
 
 ### View
 - [ ] Ensure iPad Pro view looks good
