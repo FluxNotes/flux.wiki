@@ -88,6 +88,7 @@ Create a new note and do the following:
 Create a second note and do the following:
 - [ ] Insert cancer condition, insert #disease status #stable. Also insert #staging M1.
 - [ ] Delete all staging information. Ensure TDP updates to remove new staging data.
+- [ ] Insert same list of previous shortcuts, and delete all of them at once successfully.
 - [ ] Use the Close button to close the note. Then reopen the note to ensure data reloads correctly.
 - [ ] Delete the note. Ensure TDP updates to remove new disease status data.
 
