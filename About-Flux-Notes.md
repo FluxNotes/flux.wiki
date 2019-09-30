@@ -53,3 +53,4 @@ You need to update yarn configurations by entering the following commands:
 * [Lunr](https://lunrjs.com/), lightweight full-text search that powers ElasticLunr. Used for searching the content of an open clinical note.
 * [Nock](https://github.com/nock/nock), an HTTP server mocking library used to mock out endpoints in unit tests.
 * [react-fontawesome](https://github.com/danawoodman/react-fontawesome#readme), a somewhat outdated react wrapper on components defined in [Font Awesome v4](https://fontawesome.com/v4.7.0/icons/)
+* [fhir-mapper](https://github.com/standardhealth/fhir-mapper), a library to support mapping arbitrary FHIR to mCODE-compliant and profiled FHIR
