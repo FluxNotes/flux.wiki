@@ -50,11 +50,20 @@ This document can evolve over time as features are changed and added.
 - [ ] View source attachment for Pathology Report
 
 ### Note Editing
+Click "New Note" and confirm the following regarding templates:
+- [ ] Blank note is an available option 
+- [ ] Searching in the template search filters down the available templates
+- [ ] Hovering the eye-icon, preview button changes the color and turns mouse pointer into a clicker
+- [ ] Clicking the preview button opens the template-preview viewer
+    - [ ] Preview content makes sense
+    - [ ] Esc closes the preview 
+    - [ ] Clicking the X in upper-right closes the preview
+    - [ ] Clicking "Choose template" does just that
 Create a new note and do the following:
 - [ ] Insert follow up template 
-    - [ ] Hovering over the pick list choices bolds the corresponding shortcut in the editor
-    - [ ] Hovering over the pick list choices scrolls the corresponding shortcut into view on smaller screens
-    - [ ] Choose GIST for condition. Hit Okay and confirm all shortcuts are properly added.
+    - [ ] Confirm the insertion of two incompletes - @condition and @onocohist 
+    - [ ] Clicking @condition opens a completion portal 
+    - [ ] Selecting Gist via-clicking completes @oncohist
     - [ ] Focus the cursor in the middle of a line in the ONCOHIST section. Type some text and confirm that the text shows up as regular black text
     - [ ] Focus the cursor at the end of a line in the ONCOHIST section. Hit enter and type some text and confirm that the newline and text are inserted properly.
     - [ ] Close and re-open the note. Confirm that the typed content remains in the note.
