@@ -53,6 +53,7 @@ This document can evolve over time as features are changed and added.
 Click "New Note" and confirm the following regarding templates:
 - [ ] Blank note is an available option 
 - [ ] Searching in the template search filters down the available templates
+- [ ] Hovering the template options changes color of option and turns mouse pointer into a clicker
 - [ ] Hovering the eye-icon, preview button changes the color and turns mouse pointer into a clicker
 - [ ] Clicking the preview button opens the template-preview viewer
     - [ ] Preview content makes sense
