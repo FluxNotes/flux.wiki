@@ -76,7 +76,9 @@ Create a new note and do the following:
 - [ ] Insert #disease status
     - Autocomplete typing to insert
 - [ ] Insert #progressing
-    - Choose from the context portal by clicking
+    - Type "#pro"; Choose from the context portal by clicking
+- [ ] Insert #enrollment
+    - Type # and no other characters; choose from the context portal by clicking
 - [ ] Insert #imaging
     - Choose from the context portal by using the arrow keys and enter key
 - [ ] Insert #as of #date and choose the date from the calendar
