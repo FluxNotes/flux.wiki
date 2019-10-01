@@ -107,6 +107,31 @@ Create a second note and do the following:
 - [ ] Use the Close button to close the note. Then reopen the note to ensure data reloads correctly.
 - [ ] Delete the note. Ensure TDP updates to remove new disease status data.
 
+Create a third note and do the following (shortcut guidance features):
+- [ ] Insert #disease status and expand
+    - disease status should be incomplete before you expand
+    - Note: You will need to autocomplete disease status since no condition is added yet
+- [ ] Click on #status and ensure status options open. Without choosing an option or clicking to close the portal, click on #reason and ensure the right portals close and open.
+- [ ] Check sign note button is disabled
+- [ ] Fill out missing disease status values
+    - Ensure status, reason, date all display as complete
+- [ ] Add cancer condition before the disease status
+    - Ensure #disease status is marked as complete
+    - Ensure disease status values are displayed in the TDP in Summary, Disease Status Graph, and Timeline
+- [ ] Check sign note button is enabled again
+- [ ] Remove the cancer condition
+    - Ensure disease status is marked as incomplete
+    - Ensure values in TDP are removed
+- [ ] Add back the cancer condition. Then select all and delete all shortcuts. Ensure they can all be deleted and TDP values are reset.
+- [ ] Add cancer condition, #disease status and expand
+    - Move cursor to right before disease status and ensure that expand option is not available
+- [ ] Add #as of
+    - Check that it is marked as incomplete
+- [ ] Expand #as of
+    - Ensure that date has the default value of today in the editor and in the TDP
+    - Check that expand option is not available for #as of once the date is there
+
+
 ### Search
 - [ ] Search for the following phrases and ensure that TDP and clinical notes scroll and highlight
     - [ ] Search for 'complete'
