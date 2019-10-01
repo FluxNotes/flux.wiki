@@ -38,6 +38,7 @@ This document can evolve over time as features are changed and added.
     - [ ] Reload application and ensure all sections kept their preferred visualizer
     - [ ] Ensure numbers are in red in tabular views of vitals and labs based on points that are in red on graphs
 - [ ] Timeline loads correctly and can pan/zoom in time.
+    - [ ] Timeline pans correctly on IE, without losing view of medication names .
 - [ ] Filters can be applied to sections (Timeline - filter Over the Counter Meds)
     - [ ] Reload application and ensure filter preferences are used
 - [ ] Clicking the minimap scrolls to the correct location in TDP
