@@ -59,6 +59,7 @@ Click "New Note" and confirm the following regarding templates:
     - [ ] Esc closes the preview 
     - [ ] Clicking the X in upper-right closes the preview
     - [ ] Clicking "Choose template" does just that
+
 Create a new note and do the following:
 - [ ] Insert follow up template 
     - [ ] Confirm the insertion of two incompletes - @condition and @onocohist 
