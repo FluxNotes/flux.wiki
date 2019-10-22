@@ -117,7 +117,7 @@ Create a third note and do the following (shortcut guidance features):
     - Ensure status, reason, date all display as complete
 - [ ] Add cancer condition before the disease status
     - Ensure #disease status is marked as complete
-    - Ensure disease status values are displayed in the TDP in Summary, Disease Status Graph, and Timeline
+    - Ensure disease status values are displayed in the TDP in Condition Summary, Disease Status Graph, and Timeline
 - [ ] Check sign note button is enabled again
 - [ ] Remove the cancer condition
     - Ensure disease status is marked as incomplete
