@@ -45,8 +45,8 @@ This document can evolve over time as features are changed and added.
 - [ ] Minimap can be edited and sections can be added and removed.
     - [ ] The TDP reloads all sections correctly when done editing.
     - [ ] Searching for results in sections that are removed are not found.
-- [ ] Open Source Note for disease status value in Summary section
-- [ ] View source for the condition in Summary section
+- [ ] Open Source Note for disease status value in Condition Summary section
+- [ ] View source for the condition in Condition Summary section
 - [ ] View source attachment for Pathology Report
 
 ### Note Editing
